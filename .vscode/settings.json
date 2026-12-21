@@ -10,6 +10,5 @@
   },
   "files.watcherExclude": {
     "**/routeTree.gen.ts": true
-  },
-  "typescript.tsdk": "node_modules/typescript/lib"
+  }
 }
