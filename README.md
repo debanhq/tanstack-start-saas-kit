@@ -134,31 +134,65 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
 
 ## Free vs Pro
 
-The free kit is a complete single-tenant app. **Pro** and **Team** editions with the
-multi-tenant features B2B customers expect are planned.
+The free kit is a complete single-tenant app. **Pro** is the commercial edition, built on this
+exact codebase, and adds the multi-tenant features B2B customers expect. It is available now.
 
-- **Pro**: Coming soon — watch this repo for the release
-- **Team**: Coming soon — watch this repo for the release
+### What Pro adds
 
-|                                                     |       Free (this repo)        | Pro (coming soon) |
-| --------------------------------------------------- | :---------------------------: | :---------------: |
-| TanStack Start + Better Auth + Drizzle + shadcn/ui  |              ✅               |        ✅         |
-| Email/password + GitHub/Google OAuth                |              ✅               |        ✅         |
-| Dashboard, profile & account settings               |              ✅               |        ✅         |
-| Landing page with features, editions and FAQ        |              ✅               |        ✅         |
-| TypeScript strict, Biome, Vitest, GitHub Actions CI |              ✅               |        ✅         |
-| E2E tests (Playwright)                              | Basic: sign-up / sign-in flow |  Full E2E suite   |
-| Deploy to Railway / Vercel / Netlify / Node         |              ✅               |        ✅         |
-| Organizations / workspaces (multi-tenant)           |               —               |        ✅         |
-| Role-based access control (RBAC)                    |               —               |        ✅         |
-| Member invitations                                  |               —               |        ✅         |
-| Stripe Billing: per-seat and usage-based            |               —               |        ✅         |
-| Idempotent Stripe webhooks + customer portal        |               —               |        ✅         |
-| Audit log                                           |               —               |        ✅         |
-| Admin console                                       |               —               |        ✅         |
-| Transactional email templates                       |               —               |        ✅         |
-| Internationalization (i18n)                         |               —               |        ✅         |
-| Cloudflare Workers **and** Docker deployments       |               —               |        ✅         |
+- **Organizations / workspaces** (multi-tenant) with an organization switcher and onboarding
+- **RBAC** with owner, admin and member roles, checked on the server
+- **Member invitations by email**: accept, decline, expiry, resend and cancel
+- **Stripe Billing**: per-seat and usage-based plans, signature-verified idempotent webhooks
+  and the Stripe customer portal
+- **Polar** as an optional billing backend behind the same billing interface
+- **Audit log** of organization, member, invitation and admin events
+- **Super-admin console**
+- **Email templates** built with React Email (invitation, email verification, welcome)
+- **i18n** with English and Simplified Chinese for the Pro screens (the pages shared with the
+  free kit, such as the landing page and sign-in, are English)
+- **SQLite / libSQL and Postgres (Neon)**
+- **Docker** images for SQLite and Postgres, plus a **Cloudflare Workers** build and deploy
+  configuration
+- **Full Playwright E2E suite** (sign-up, organizations, invitations, roles, billing against a
+  mocked Stripe API), run against SQLite and Postgres in CI
+
+|                                                     |       Free (this repo)        |               Pro                |
+| --------------------------------------------------- | :---------------------------: | :------------------------------: |
+| TanStack Start + Better Auth + Drizzle + shadcn/ui  |              ✅               |                ✅                |
+| Email/password + GitHub/Google OAuth                |              ✅               |                ✅                |
+| Dashboard, profile & account settings               |              ✅               |                ✅                |
+| Landing page with features, editions and FAQ        |              ✅               |                ✅                |
+| TypeScript strict, Biome, Vitest, GitHub Actions CI |              ✅               |                ✅                |
+| E2E tests (Playwright)                              | Basic: sign-up / sign-in flow |          Full E2E suite          |
+| Deploy to Railway / Vercel / Netlify / Node         |              ✅               |                ✅                |
+| Organizations / workspaces (multi-tenant)           |               —               |                ✅                |
+| RBAC: owner / admin / member                        |               —               |                ✅                |
+| Member invitations by email                         |               —               |                ✅                |
+| Stripe Billing: per-seat and usage-based            |               —               |                ✅                |
+| Idempotent Stripe webhooks + customer portal        |               —               |                ✅                |
+| Polar as an optional billing backend                |               —               |                ✅                |
+| Audit log                                           |               —               |                ✅                |
+| Super-admin console                                 |               —               |                ✅                |
+| Email templates (React Email)                       |               —               |                ✅                |
+| i18n: English + Simplified Chinese                  |               —               |           Pro screens            |
+| Databases                                           |        SQLite / libSQL        | SQLite / libSQL, Postgres (Neon) |
+| Docker deployment                                   |               —               |                ✅                |
+| Cloudflare Workers                                  |               —               |      Build + deploy config       |
+
+### Pricing
+
+|            | Pro Solo                                                                                         | Pro Team                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Price      | $149, **early-bird $99** for the first 50 orders                                                 | $249, **early-bird $199** for the first 50 orders                                                |
+| Developers | 1                                                                                                | Up to 10                                                                                         |
+| Buy        | 👉 **[Buy Pro Solo](https://buy.polar.sh/polar_cl_2myVK5VqXlcU0dOKqLR29kfyag0bSgOQj7yaC1b3ElD)** | 👉 **[Buy Pro Team](https://buy.polar.sh/polar_cl_WA85qEruO4VQeyunRpxd8saGfWPS2k6pk89lo3U1469)** |
+
+- One-time payment and a perpetual license. You get updates for as long as the kit is
+  maintained.
+- Right after purchase, your GitHub account automatically gets read access to the private Pro
+  repository.
+- Checkout runs on Polar. The seller name shown on the checkout page is **"Deban"**: that is
+  the Polar account of Mvoties.
 
 ## Tech stack & versions
 

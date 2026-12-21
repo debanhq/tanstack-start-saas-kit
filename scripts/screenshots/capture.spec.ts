@@ -13,8 +13,12 @@ test('capture README screenshots', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.screenshot({ path: `${OUT}/landing.png` })
 
+  // The section is taller than the viewport; hide the sticky header so it does not cover it.
   await page.locator('#editions').scrollIntoViewIfNeeded()
-  await page.locator('#editions').screenshot({ path: `${OUT}/editions.png` })
+  await page.locator('#editions').screenshot({
+    path: `${OUT}/editions.png`,
+    style: 'header { display: none !important; }',
+  })
 
   await page.goto('/login')
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()

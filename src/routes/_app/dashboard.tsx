@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { providerLabel } from '@/lib/auth/provider-labels'
 import { formatDate } from '@/lib/format'
-import { siteConfig } from '@/lib/site'
 import { getAccountOverview } from '@/server/account.functions'
 
 export const Route = createFileRoute('/_app/dashboard')({
@@ -117,15 +116,14 @@ function DashboardPage() {
         <CardHeader>
           <CardTitle>Building for teams?</CardTitle>
           <CardDescription>
-            A Pro edition with organizations, RBAC, invitations, Stripe per-seat billing, audit logs
-            and an admin console on top of this exact codebase is coming soon. Watch the repo for
-            the release.
+            The Pro edition adds organizations, RBAC, invitations, Stripe per-seat and usage
+            billing, an audit log and an admin console on top of this exact codebase.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="outline" asChild>
-            <a href={siteConfig.links.github} target="_blank" rel="noreferrer">
-              Watch on GitHub <ArrowUpRightIcon />
+            <a href="/#editions">
+              See Pro editions <ArrowUpRightIcon />
             </a>
           </Button>
         </CardContent>

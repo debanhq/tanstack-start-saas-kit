@@ -15,9 +15,14 @@ const faqs = [
       'No. Email and password works out of the box. Add OAuth credentials to your .env when you are ready and the buttons appear automatically.',
   },
   {
-    question: 'What will Pro add?',
+    question: 'What does Pro add?',
     answer:
-      'Pro is coming soon (watch this repo for the release). It will add organizations with RBAC, invitations, Stripe per-seat and usage billing with idempotent webhooks and a customer portal, audit logs, an admin console, email templates, i18n and Cloudflare Workers + Docker deploys.',
+      'Organizations with owner/admin/member roles, email invitations, Stripe per-seat and usage billing with idempotent webhooks and a customer portal (Polar as an optional backend), an audit log, a super-admin console, React Email templates, i18n (English and Simplified Chinese), Postgres (Neon) next to SQLite, Docker and Cloudflare Workers build configs, and a full E2E suite.',
+  },
+  {
+    question: 'How do I get the Pro code after buying?',
+    answer:
+      'Checkout runs on Polar (the seller shown is "Deban", the Polar account of Mvoties). Right after payment Polar grants your GitHub account read access to the private Pro repository. It is a one-time payment with a perpetual license, and you get updates for as long as the kit is maintained.',
   },
 ]
 

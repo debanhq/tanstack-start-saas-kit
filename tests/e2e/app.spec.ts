@@ -1,15 +1,22 @@
 import { expect, test } from '@playwright/test'
 import { signUp, uniqueUser } from './helpers'
 
-test('landing page shows features and editions, with paid editions coming soon', async ({
-  page,
-}) => {
+test('landing page shows the editions with Polar checkout links', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('TanStack Start')
   const editions = page.locator('#editions')
   await expect(editions).toBeVisible()
-  await expect(editions.getByText('Coming soon — watch this repo for the release')).toHaveCount(2)
-  await expect(editions.getByRole('link')).toHaveCount(1)
+  await expect(editions.getByRole('link', { name: 'Buy Pro Solo' })).toHaveAttribute(
+    'href',
+    /^https:\/\/buy\.polar\.sh\/polar_cl_2myVK5/,
+  )
+  await expect(editions.getByRole('link', { name: 'Buy Pro Team' })).toHaveAttribute(
+    'href',
+    /^https:\/\/buy\.polar\.sh\/polar_cl_WA85qE/,
+  )
+  await expect(editions.getByText('$149')).toBeVisible()
+  await expect(editions.getByText('$249')).toBeVisible()
+  await expect(editions.getByText(/“Deban”/)).toBeVisible()
 })
 
 test('updates the profile name from settings', async ({ page }) => {
