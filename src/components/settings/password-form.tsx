@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -12,18 +13,22 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth/client'
+import { useApiErrorMessage, useValidationMessage } from '@/lib/i18n/use-messages'
 import { changePasswordSchema, type FieldErrors, validateForm } from '@/lib/validation'
 
 type PasswordValues = { currentPassword: string; newPassword: string; confirmPassword: string }
 
 const fields = [
-  { name: 'currentPassword', label: 'Current password', autoComplete: 'current-password' },
-  { name: 'newPassword', label: 'New password', autoComplete: 'new-password' },
-  { name: 'confirmPassword', label: 'Confirm new password', autoComplete: 'new-password' },
+  { name: 'currentPassword', label: 'current', autoComplete: 'current-password' },
+  { name: 'newPassword', label: 'new', autoComplete: 'new-password' },
+  { name: 'confirmPassword', label: 'confirm', autoComplete: 'new-password' },
 ] as const
 
 /** Change-password form. OAuth-only accounts get `SetPasswordForm` instead. */
 export function PasswordForm() {
+  const t = useTranslations('account.password')
+  const apiError = useApiErrorMessage()
+  const validationMessage = useValidationMessage()
   const [errors, setErrors] = useState<FieldErrors<PasswordValues>>({})
   const [pending, setPending] = useState(false)
 
@@ -44,25 +49,25 @@ export function PasswordForm() {
     })
     setPending(false)
     if (error) {
-      toast.error(error.message ?? 'Could not change your password.')
+      toast.error(apiError(error, t('changeFailed')))
       return
     }
     form.reset()
-    toast.success('Password changed. Other sessions were signed out.')
+    toast.success(t('changed'))
   }
 
   return (
     <Card>
       <form onSubmit={onSubmit} noValidate>
         <CardHeader>
-          <CardTitle>Password</CardTitle>
-          <CardDescription>Changing your password signs out every other device.</CardDescription>
+          <CardTitle>{t('title')}</CardTitle>
+          <CardDescription>{t('changeDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="py-6">
           <FieldGroup>
             {fields.map((field) => (
               <Field key={field.name} data-invalid={Boolean(errors[field.name])}>
-                <FieldLabel htmlFor={field.name}>{field.label}</FieldLabel>
+                <FieldLabel htmlFor={field.name}>{t(field.label)}</FieldLabel>
                 <Input
                   id={field.name}
                   name={field.name}
@@ -71,14 +76,14 @@ export function PasswordForm() {
                   aria-invalid={Boolean(errors[field.name])}
                   required
                 />
-                <FieldError>{errors[field.name]}</FieldError>
+                <FieldError>{validationMessage(errors[field.name])}</FieldError>
               </Field>
             ))}
           </FieldGroup>
         </CardContent>
         <CardFooter className="justify-end border-t">
           <Button type="submit" disabled={pending}>
-            {pending ? 'Updating…' : 'Update password'}
+            {pending ? t('updating') : t('update')}
           </Button>
         </CardFooter>
       </form>

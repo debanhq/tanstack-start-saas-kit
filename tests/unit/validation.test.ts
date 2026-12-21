@@ -26,9 +26,9 @@ describe('validateForm', () => {
     expect(result.success).toBe(false)
     if (result.success) return
     expect(result.errors).toEqual({
-      name: 'Enter your name.',
-      email: 'Enter a valid email address.',
-      password: 'Password must be at least 8 characters.',
+      name: 'nameRequired',
+      email: 'emailInvalid',
+      password: 'passwordTooShort',
     })
   })
 

@@ -1,5 +1,6 @@
 import { createFileRoute, getRouteApi, Link, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
+import { useTranslations } from 'use-intl'
 import { AuthCard } from '@/components/auth/auth-card'
 import { SocialButtons } from '@/components/auth/social-buttons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -8,12 +9,16 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/c
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth/client'
 import { PASSWORD_MIN_LENGTH } from '@/lib/auth/constants'
+import { getTranslator } from '@/lib/i18n/translator'
+import { useApiErrorMessage, useValidationMessage } from '@/lib/i18n/use-messages'
 import { type FieldErrors, safeRedirectPath, signUpSchema, validateForm } from '@/lib/validation'
 
 const authRoute = getRouteApi('/_auth')
 
 export const Route = createFileRoute('/_auth/signup')({
-  head: () => ({ meta: [{ title: 'Create an account' }] }),
+  head: ({ match }) => ({
+    meta: [{ title: getTranslator(match.context.locale)('meta.signUp') }],
+  }),
   component: SignUpPage,
 })
 
@@ -25,6 +30,9 @@ function SignUpPage() {
   const search = Route.useSearch()
   const redirectTo = safeRedirectPath(search.redirect)
 
+  const t = useTranslations('auth')
+  const apiError = useApiErrorMessage()
+  const validationMessage = useValidationMessage()
   const [errors, setErrors] = useState<FieldErrors<SignUpValues>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
@@ -43,7 +51,7 @@ function SignUpPage() {
 
     const { error } = await authClient.signUp.email(result.data)
     if (error) {
-      setFormError(error.message ?? 'Unable to create your account. Please try again.')
+      setFormError(apiError(error, t('signUpFailed')))
       setPending(false)
       return
     }
@@ -52,17 +60,17 @@ function SignUpPage() {
 
   return (
     <AuthCard
-      title="Create your account"
-      description="Start building in under a minute"
+      title={t('signUpTitle')}
+      description={t('signUpDescription')}
       footer={
         <p>
-          Already have an account?{' '}
+          {t('haveAccount')}{' '}
           <Link
             to="/login"
             search={{ redirect: search.redirect }}
             className="text-foreground underline underline-offset-4"
           >
-            Sign in
+            {t('signInLink')}
           </Link>
         </p>
       }
@@ -76,32 +84,32 @@ function SignUpPage() {
             </Alert>
           ) : null}
           <Field data-invalid={Boolean(errors.name)}>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <FieldLabel htmlFor="name">{t('name')}</FieldLabel>
             <Input
               id="name"
               name="name"
               autoComplete="name"
-              placeholder="Ada Lovelace"
+              placeholder={t('namePlaceholder')}
               aria-invalid={Boolean(errors.name)}
               required
             />
-            <FieldError>{errors.name}</FieldError>
+            <FieldError>{validationMessage(errors.name)}</FieldError>
           </Field>
           <Field data-invalid={Boolean(errors.email)}>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <FieldLabel htmlFor="email">{t('email')}</FieldLabel>
             <Input
               id="email"
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder={t('emailPlaceholder')}
               aria-invalid={Boolean(errors.email)}
               required
             />
-            <FieldError>{errors.email}</FieldError>
+            <FieldError>{validationMessage(errors.email)}</FieldError>
           </Field>
           <Field data-invalid={Boolean(errors.password)}>
-            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <FieldLabel htmlFor="password">{t('password')}</FieldLabel>
             <Input
               id="password"
               name="password"
@@ -111,13 +119,13 @@ function SignUpPage() {
               required
             />
             {errors.password ? (
-              <FieldError>{errors.password}</FieldError>
+              <FieldError>{validationMessage(errors.password)}</FieldError>
             ) : (
-              <FieldDescription>At least {PASSWORD_MIN_LENGTH} characters.</FieldDescription>
+              <FieldDescription>{t('passwordHint', { min: PASSWORD_MIN_LENGTH })}</FieldDescription>
             )}
           </Field>
           <Button type="submit" disabled={pending}>
-            {pending ? 'Creating account…' : 'Create account'}
+            {pending ? t('creatingAccount') : t('createAccount')}
           </Button>
         </FieldGroup>
       </form>

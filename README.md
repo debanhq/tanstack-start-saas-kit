@@ -19,6 +19,9 @@ documentation, and lint, typecheck, unit, integration and E2E tests all run in C
   delete account
 - **Landing page** with features, editions and FAQ
 - **shadcn/ui + Tailwind CSS v4**, light/dark/system theme with no flash on load
+- **i18n**: English and Simplified Chinese across the landing page, sign-in/sign-up, dashboard
+  and settings, with [use-intl](https://next-intl.dev/docs/environments/core-library), typed
+  message keys, a language switcher, and the language picked from a cookie or `Accept-Language`
 - **Type-safe env** validated with zod. In production, a missing or weak secret, a missing `BETTER_AUTH_URL` or a missing `DATABASE_URL` fails every request, with a clear error in the server log, instead of running insecurely or on a throwaway database
 - **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
   against a real in-memory DB) and Playwright E2E, all run by GitHub Actions
@@ -148,8 +151,7 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 - **Audit log** of organization, member, invitation and admin events
 - **Super-admin console**
 - **Email templates** built with React Email (invitation, email verification, welcome)
-- **i18n** with English and Simplified Chinese for the Pro screens (the pages shared with the
-  free kit, such as the landing page and sign-in, are English)
+- **English and Simplified Chinese** for every Pro screen, on the free kit's i18n setup
 - **SQLite / libSQL and Postgres (Neon)**
 - **Docker** images for SQLite and Postgres, plus a **Cloudflare Workers** build and deploy
   configuration
@@ -174,7 +176,7 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 | Audit log                                           |               —               |                ✅                |
 | Super-admin console                                 |               —               |                ✅                |
 | Email templates (React Email)                       |               —               |                ✅                |
-| i18n: English + Simplified Chinese                  |               —               |           Pro screens            |
+| i18n: English + Simplified Chinese                  |               ✅               |                ✅                |
 | Databases                                           |        SQLite / libSQL        | SQLite / libSQL, Postgres (Neon) |
 | Docker deployment                                   |               —               |                ✅                |
 | Cloudflare Workers                                  |               —               |      Build + deploy config       |
@@ -193,6 +195,14 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
   repository.
 - Checkout runs on Polar. The seller name shown on the checkout page is **"Deban"**: that is
   the Polar account of Mvoties.
+
+## Translations
+
+UI text lives in `src/lib/i18n/messages/en.ts` (the source of truth for keys) and `zh.ts`, which
+is typed against it, so a missing key fails `npm run typecheck`. Components call
+`useTranslations('<namespace>')` from `use-intl`. To add a language, add its code to
+`src/lib/i18n/config.ts` and a `messages/<code>.ts` file. The chosen language is stored in the
+`locale` cookie; on a first visit it comes from the browser's `Accept-Language`.
 
 ## Tutorials
 

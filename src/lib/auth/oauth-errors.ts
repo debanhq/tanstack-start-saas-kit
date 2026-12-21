@@ -1,18 +1,14 @@
 /**
  * Better Auth sends users back to `errorCallbackURL` with `?error=<code>` when an OAuth
- * sign-in fails. Map those codes to something a user can act on.
+ * sign-in fails. Map those codes to a message key under `auth.oauthErrors`.
  */
-const MESSAGES: Record<string, string> = {
-  account_not_linked:
-    'An account with this email already exists. Sign in with your email and password, then connect this provider under Settings → Connected accounts.',
-  access_denied: 'Sign-in was cancelled.',
-}
+const KNOWN = ['account_not_linked', 'access_denied'] as const
 
-const FALLBACK = 'Could not sign you in with that provider. Please try again.'
+export type OAuthErrorKey = (typeof KNOWN)[number] | 'fallback'
 
-export function oauthErrorMessage(code: string | undefined): string | null {
+export function oauthErrorKey(code: string | undefined): OAuthErrorKey | null {
   if (!code) return null
-  return MESSAGES[code] ?? FALLBACK
+  return (KNOWN as readonly string[]).includes(code) ? (code as OAuthErrorKey) : 'fallback'
 }
 
 /** Login page to return to after a failed OAuth sign-in, keeping the post-login target. */

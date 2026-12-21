@@ -1,4 +1,5 @@
 import { CheckIcon } from 'lucide-react'
+import { useMessages, useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -12,11 +13,14 @@ import { type PricingPlan, pricingPlans } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 function PlanCard({ plan }: { plan: PricingPlan }) {
+  const t = useTranslations('marketing.editions')
+  // Plan copy is read as data: feature lists are objects so every locale is checked key by key.
+  const copy = useMessages().marketing.editions.plans[plan.id]
   return (
     <Card className={cn('flex flex-col', plan.highlighted && 'border-primary ring-1 ring-primary')}>
       <CardHeader>
-        <CardTitle className="text-lg">{plan.name}</CardTitle>
-        <CardDescription>{plan.description}</CardDescription>
+        <CardTitle className="text-lg">{copy.name}</CardTitle>
+        <CardDescription>{copy.description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1">
         <div className="flex items-baseline gap-2">
@@ -25,11 +29,13 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
             <span className="text-muted-foreground line-through">{plan.compareAtPrice}</span>
           ) : null}
         </div>
-        <p className="mt-1 text-muted-foreground text-sm">{plan.cadence}</p>
-        {plan.note ? <p className="mt-1 font-medium text-primary text-sm">{plan.note}</p> : null}
+        <p className="mt-1 text-muted-foreground text-sm">{copy.cadence}</p>
+        {plan.earlyBird ? (
+          <p className="mt-1 font-medium text-primary text-sm">{t('earlyBird')}</p>
+        ) : null}
         <ul className="mt-6 space-y-2 text-sm">
-          {plan.features.map((feature) => (
-            <li key={feature} className="flex gap-2">
+          {Object.entries(copy.features).map(([key, feature]) => (
+            <li key={key} className="flex gap-2">
               <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>{feature}</span>
             </li>
@@ -38,8 +44,8 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       </CardContent>
       <CardFooter>
         <Button className="w-full" variant={plan.highlighted ? 'default' : 'outline'} asChild>
-          <a href={plan.cta.href} target="_blank" rel="noreferrer">
-            {plan.cta.label}
+          <a href={plan.href} target="_blank" rel="noreferrer">
+            {copy.cta}
           </a>
         </Button>
       </CardFooter>
@@ -48,22 +54,13 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
 }
 
 export function Pricing() {
+  const t = useTranslations('marketing.editions')
   return (
     <section id="editions" className="container mx-auto max-w-6xl scroll-mt-16 px-4 py-20">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-semibold text-3xl tracking-tight">
-          Start free. Upgrade when you go B2B.
-        </h2>
-        <p className="mt-4 text-muted-foreground">
-          The free kit is a complete single-tenant app. Pro adds the multi-tenant plumbing B2B
-          customers expect, on top of this exact codebase. Pay once, keep the license forever, and
-          get updates for as long as the kit is maintained. Read access to the private Pro
-          repository is granted right after checkout.
-        </p>
-        <p className="mt-2 text-muted-foreground text-xs">
-          Checkout is handled by Polar. The seller shown at checkout is &ldquo;Deban&rdquo;, the
-          Polar account of Mvoties.
-        </p>
+        <h2 className="font-semibold text-3xl tracking-tight">{t('title')}</h2>
+        <p className="mt-4 text-muted-foreground">{t('subtitle')}</p>
+        <p className="mt-2 text-muted-foreground text-xs">{t('checkoutNote')}</p>
       </div>
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {pricingPlans.map((plan) => (

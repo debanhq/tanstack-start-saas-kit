@@ -8,15 +8,18 @@ import {
   MonitorSmartphoneIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useFormatter, useTranslations } from 'use-intl'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { providerLabel } from '@/lib/auth/provider-labels'
-import { formatDate } from '@/lib/format'
+import { getTranslator } from '@/lib/i18n/translator'
+import { useProviderLabel } from '@/lib/i18n/use-messages'
 import { getAccountOverview } from '@/server/account.functions'
 
 export const Route = createFileRoute('/_app/dashboard')({
-  head: () => ({ meta: [{ title: 'Dashboard' }] }),
+  head: ({ match }) => ({
+    meta: [{ title: getTranslator(match.context.locale)('meta.dashboard') }],
+  }),
   loader: () => getAccountOverview(),
   component: DashboardPage,
 })
@@ -34,38 +37,43 @@ function StatCard({ icon, label, value }: { icon: ReactNode; label: string; valu
 }
 
 function DashboardPage() {
+  const t = useTranslations('overview')
+  const format = useFormatter()
+  const providerLabel = useProviderLabel()
   const { session } = Route.useRouteContext()
   const overview = Route.useLoaderData()
   const firstName = session.user.name.split(' ')[0] || session.user.name
 
   const steps = [
-    { done: true, label: 'Create your account' },
-    { done: overview.linkedProviders.length > 1, label: 'Connect a second sign-in method' },
-    { done: false, label: 'Add your first table in src/db/schema.ts' },
-    { done: false, label: 'Deploy to production (see docs/deployment.md)' },
+    { done: true, label: t('steps.account') },
+    { done: overview.linkedProviders.length > 1, label: t('steps.secondMethod') },
+    { done: false, label: t('steps.table') },
+    { done: false, label: t('steps.deploy') },
   ]
 
   return (
     <div className="grid gap-8">
       <div>
-        <h1 className="font-semibold text-2xl tracking-tight">Welcome back, {firstName}</h1>
-        <p className="text-muted-foreground">Here is what is happening with your account.</p>
+        <h1 className="font-semibold text-2xl tracking-tight">
+          {t('welcome', { name: firstName })}
+        </h1>
+        <p className="text-muted-foreground">{t('subtitle')}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
           icon={<CalendarIcon />}
-          label="Member since"
-          value={formatDate(overview.memberSince)}
+          label={t('memberSince')}
+          value={format.dateTime(new Date(overview.memberSince), { dateStyle: 'medium' })}
         />
         <StatCard
           icon={<MonitorSmartphoneIcon />}
-          label="Active sessions"
+          label={t('activeSessions')}
           value={overview.activeSessions}
         />
         <StatCard
           icon={<KeyRoundIcon />}
-          label="Sign-in methods"
+          label={t('signInMethods')}
           value={overview.linkedProviders.length}
         />
       </div>
@@ -73,8 +81,8 @@ function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-5">
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle>Getting started</CardTitle>
-            <CardDescription>A few steps to make this starter your own.</CardDescription>
+            <CardTitle>{t('gettingStarted')}</CardTitle>
+            <CardDescription>{t('gettingStartedDescription')}</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="grid gap-3 text-sm">
@@ -96,8 +104,8 @@ function DashboardPage() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Sign-in methods</CardTitle>
-            <CardDescription>How you can access this account.</CardDescription>
+            <CardTitle>{t('signInMethods')}</CardTitle>
+            <CardDescription>{t('methodsDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             {overview.linkedProviders.map((providerId) => (
@@ -106,7 +114,7 @@ function DashboardPage() {
               </Badge>
             ))}
             <Button variant="link" className="h-auto px-0" asChild>
-              <Link to="/settings">Manage in settings</Link>
+              <Link to="/settings">{t('manage')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -114,16 +122,13 @@ function DashboardPage() {
 
       <Card className="border-dashed">
         <CardHeader>
-          <CardTitle>Building for teams?</CardTitle>
-          <CardDescription>
-            The Pro edition adds organizations, RBAC, invitations, Stripe per-seat and usage
-            billing, an audit log and an admin console on top of this exact codebase.
-          </CardDescription>
+          <CardTitle>{t('proTitle')}</CardTitle>
+          <CardDescription>{t('proDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="outline" asChild>
             <a href="/#editions">
-              See Pro editions <ArrowUpRightIcon />
+              {t('proLink')} <ArrowUpRightIcon />
             </a>
           </Button>
         </CardContent>

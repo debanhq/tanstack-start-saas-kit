@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { oauthErrorCallbackURL, oauthErrorMessage } from '@/lib/auth/oauth-errors'
+import { oauthErrorCallbackURL, oauthErrorKey } from '@/lib/auth/oauth-errors'
+import { messagesByLocale } from '@/lib/i18n/messages'
 
-describe('oauthErrorMessage', () => {
+describe('oauthErrorKey', () => {
   it('returns nothing without an error code', () => {
-    expect(oauthErrorMessage(undefined)).toBeNull()
-    expect(oauthErrorMessage('')).toBeNull()
+    expect(oauthErrorKey(undefined)).toBeNull()
+    expect(oauthErrorKey('')).toBeNull()
   })
 
   it('explains how to connect a provider to an existing account', () => {
-    expect(oauthErrorMessage('account_not_linked')).toMatch(/already exists/)
+    expect(oauthErrorKey('account_not_linked')).toBe('account_not_linked')
+    expect(messagesByLocale.en.auth.oauthErrors.account_not_linked).toMatch(/already exists/)
   })
 
   it('falls back to a generic message for unknown codes', () => {
-    expect(oauthErrorMessage('state_mismatch')).toMatch(/Please try again/)
+    expect(oauthErrorKey('state_mismatch')).toBe('fallback')
   })
 })
 

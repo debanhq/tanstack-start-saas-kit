@@ -1,11 +1,15 @@
 import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { authClient } from '@/lib/auth/client'
+import { useApiErrorMessage } from '@/lib/i18n/use-messages'
 
 export function SessionsCard({ activeSessions }: { activeSessions: number }) {
+  const t = useTranslations('account.sessions')
+  const apiError = useApiErrorMessage()
   const router = useRouter()
   const [pending, setPending] = useState(false)
   const otherSessions = Math.max(activeSessions - 1, 0)
@@ -15,21 +19,19 @@ export function SessionsCard({ activeSessions }: { activeSessions: number }) {
     const { error } = await authClient.revokeOtherSessions()
     setPending(false)
     if (error) {
-      toast.error(error.message ?? 'Could not sign out other sessions.')
+      toast.error(apiError(error, t('revokeFailed')))
       return
     }
-    toast.success('Signed out of all other sessions.')
+    toast.success(t('revoked'))
     await router.invalidate()
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sessions</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
         <CardDescription>
-          {otherSessions === 0
-            ? 'You are only signed in on this device.'
-            : `You are signed in on ${otherSessions} other ${otherSessions === 1 ? 'device' : 'devices'}.`}
+          {otherSessions === 0 ? t('onlyThisDevice') : t('otherDevices', { count: otherSessions })}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -38,7 +40,7 @@ export function SessionsCard({ activeSessions }: { activeSessions: number }) {
           disabled={pending || otherSessions === 0}
           onClick={() => void revokeOthers()}
         >
-          Sign out other sessions
+          {t('revoke')}
         </Button>
       </CardContent>
     </Card>

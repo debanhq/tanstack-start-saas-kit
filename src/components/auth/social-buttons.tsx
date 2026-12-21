@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useTranslations } from 'use-intl'
 import { GitHubIcon, GoogleIcon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { FieldSeparator } from '@/components/ui/field'
 import { authClient } from '@/lib/auth/client'
 import { oauthErrorCallbackURL } from '@/lib/auth/oauth-errors'
 import type { SocialProvider } from '@/lib/auth/providers'
+import { useApiErrorMessage } from '@/lib/i18n/use-messages'
 
 const PROVIDER_META: Record<SocialProvider, { label: string; Icon: typeof GitHubIcon }> = {
   github: { label: 'GitHub', Icon: GitHubIcon },
@@ -20,6 +22,8 @@ type SocialButtonsProps = {
 
 /** Renders nothing when no OAuth provider is configured. */
 export function SocialButtons({ providers, callbackURL, onError }: SocialButtonsProps) {
+  const t = useTranslations('auth')
+  const apiError = useApiErrorMessage()
   const [pending, setPending] = useState<SocialProvider | null>(null)
 
   if (providers.length === 0) return null
@@ -34,7 +38,7 @@ export function SocialButtons({ providers, callbackURL, onError }: SocialButtons
     })
     // On success the browser is redirected to the provider, so only errors land here.
     if (error) {
-      onError(error.message ?? `Could not continue with ${PROVIDER_META[provider].label}.`)
+      onError(apiError(error, t('continueWithFailed', { provider: PROVIDER_META[provider].label })))
       setPending(null)
     }
   }
@@ -53,12 +57,12 @@ export function SocialButtons({ providers, callbackURL, onError }: SocialButtons
               onClick={() => void signIn(provider)}
             >
               <Icon className="size-4" />
-              Continue with {label}
+              {t('continueWith', { provider: label })}
             </Button>
           )
         })}
       </div>
-      <FieldSeparator>or continue with email</FieldSeparator>
+      <FieldSeparator>{t('orContinueWithEmail')}</FieldSeparator>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { Link, useRouter } from '@tanstack/react-router'
 import { LogOutIcon, SettingsIcon } from 'lucide-react'
 import { toast } from 'sonner'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -17,12 +18,13 @@ import { UserAvatar } from './user-avatar'
 export type AppUser = Session['user']
 
 export function UserMenu({ user }: { user: AppUser }) {
+  const t = useTranslations('ui')
   const router = useRouter()
 
   async function signOut() {
     const { error } = await authClient.signOut()
     if (error) {
-      toast.error(error.message ?? 'Could not sign out.')
+      toast.error(error.message ?? t('signOutFailed'))
       return
     }
     await router.navigate({ to: '/', replace: true })
@@ -32,7 +34,7 @@ export function UserMenu({ user }: { user: AppUser }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label="Open user menu">
+        <Button variant="ghost" size="icon" className="rounded-full" aria-label={t('openUserMenu')}>
           <UserAvatar user={user} className="size-8" />
         </Button>
       </DropdownMenuTrigger>
@@ -44,11 +46,11 @@ export function UserMenu({ user }: { user: AppUser }) {
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link to="/settings">
-            <SettingsIcon /> Settings
+            <SettingsIcon /> {t('settings')}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => void signOut()}>
-          <LogOutIcon /> Sign out
+          <LogOutIcon /> {t('signOut')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

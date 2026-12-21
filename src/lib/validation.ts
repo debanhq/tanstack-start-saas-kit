@@ -1,19 +1,32 @@
 import { z } from 'zod'
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './auth/constants'
+import type { Messages } from './i18n/messages'
+
+/**
+ * Error messages are keys of the `validation` namespace in `src/lib/i18n/messages`, so forms
+ * can show them in the user's language (`useValidationMessage()`).
+ */
+export type ValidationKey = keyof Messages['validation']
+
+const message = (key: ValidationKey) => key
 
 // Normalize before validating so pasted addresses with stray spaces still pass.
-const email = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address.'))
+const email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email(message('emailInvalid')))
 
 const password = z
   .string()
-  .min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters.`)
-  .max(PASSWORD_MAX_LENGTH, `Password must be at most ${PASSWORD_MAX_LENGTH} characters.`)
+  .min(PASSWORD_MIN_LENGTH, message('passwordTooShort'))
+  .max(PASSWORD_MAX_LENGTH, message('passwordTooLong'))
 
-const name = z.string().trim().min(1, 'Enter your name.').max(100, 'Name is too long.')
+const name = z.string().trim().min(1, message('nameRequired')).max(100, message('nameTooLong'))
 
 export const signInSchema = z.object({
   email,
-  password: z.string().min(1, 'Enter your password.'),
+  password: z.string().min(1, message('passwordRequired')),
 })
 
 export const signUpSchema = z.object({ name, email, password })
@@ -22,17 +35,17 @@ export const profileSchema = z.object({ name })
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z.string().min(1, 'Enter your current password.'),
+    currentPassword: z.string().min(1, message('currentPasswordRequired')),
     newPassword: password,
     confirmPassword: z.string(),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     path: ['confirmPassword'],
-    message: 'Passwords do not match.',
+    message: message('passwordsDoNotMatch'),
   })
   .refine((data) => data.newPassword !== data.currentPassword, {
     path: ['newPassword'],
-    message: 'New password must be different from the current one.',
+    message: message('passwordUnchanged'),
   })
 
 /** First password for accounts that so far only sign in with OAuth. */
@@ -43,7 +56,7 @@ export const setPasswordSchema = z
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     path: ['confirmPassword'],
-    message: 'Passwords do not match.',
+    message: message('passwordsDoNotMatch'),
   })
 
 export type FieldErrors<T> = Partial<Record<keyof T, string>>

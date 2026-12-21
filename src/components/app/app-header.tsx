@@ -1,14 +1,17 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslations } from 'use-intl'
+import { LanguageSwitcher } from '@/components/language-switcher'
 import { Logo } from '@/components/logo'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { type AppUser, UserMenu } from './user-menu'
 
 const navItems = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/settings', label: 'Settings' },
+  { to: '/dashboard', label: 'dashboard' },
+  { to: '/settings', label: 'settings' },
 ] as const
 
 export function AppHeader({ user }: { user: AppUser }) {
+  const t = useTranslations('ui')
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
       <div className="container mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
@@ -22,12 +25,13 @@ export function AppHeader({ user }: { user: AppUser }) {
                 className="rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground"
                 activeProps={{ className: 'bg-muted text-foreground' }}
               >
-                {item.label}
+                {t(item.label)}
               </Link>
             ))}
           </nav>
         </div>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           <UserMenu user={user} />
         </div>

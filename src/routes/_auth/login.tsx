@@ -1,5 +1,6 @@
 import { createFileRoute, getRouteApi, Link, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
+import { useTranslations } from 'use-intl'
 import { AuthCard } from '@/components/auth/auth-card'
 import { SocialButtons } from '@/components/auth/social-buttons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -7,13 +8,17 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth/client'
-import { oauthErrorMessage } from '@/lib/auth/oauth-errors'
+import { oauthErrorKey } from '@/lib/auth/oauth-errors'
+import { getTranslator } from '@/lib/i18n/translator'
+import { useApiErrorMessage, useValidationMessage } from '@/lib/i18n/use-messages'
 import { type FieldErrors, safeRedirectPath, signInSchema, validateForm } from '@/lib/validation'
 
 const authRoute = getRouteApi('/_auth')
 
 export const Route = createFileRoute('/_auth/login')({
-  head: () => ({ meta: [{ title: 'Sign in' }] }),
+  head: ({ match }) => ({
+    meta: [{ title: getTranslator(match.context.locale)('meta.signIn') }],
+  }),
   component: LoginPage,
 })
 
@@ -23,8 +28,14 @@ function LoginPage() {
   const search = Route.useSearch()
   const redirectTo = safeRedirectPath(search.redirect)
 
+  const t = useTranslations('auth')
+  const apiError = useApiErrorMessage()
+  const validationMessage = useValidationMessage()
   const [errors, setErrors] = useState<FieldErrors<{ email: string; password: string }>>({})
-  const [formError, setFormError] = useState<string | null>(() => oauthErrorMessage(search.error))
+  const [formError, setFormError] = useState<string | null>(() => {
+    const key = oauthErrorKey(search.error)
+    return key ? t(`oauthErrors.${key}`) : null
+  })
   const [pending, setPending] = useState(false)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -41,7 +52,7 @@ function LoginPage() {
 
     const { error } = await authClient.signIn.email(result.data)
     if (error) {
-      setFormError(error.message ?? 'Unable to sign in. Please try again.')
+      setFormError(apiError(error, t('signInFailed')))
       setPending(false)
       return
     }
@@ -50,17 +61,17 @@ function LoginPage() {
 
   return (
     <AuthCard
-      title="Welcome back"
-      description="Sign in to your account"
+      title={t('signInTitle')}
+      description={t('signInDescription')}
       footer={
         <p>
-          Don&apos;t have an account?{' '}
+          {t('noAccount')}{' '}
           <Link
             to="/signup"
             search={{ redirect: search.redirect }}
             className="text-foreground underline underline-offset-4"
           >
-            Sign up
+            {t('signUpLink')}
           </Link>
         </p>
       }
@@ -74,20 +85,20 @@ function LoginPage() {
             </Alert>
           ) : null}
           <Field data-invalid={Boolean(errors.email)}>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <FieldLabel htmlFor="email">{t('email')}</FieldLabel>
             <Input
               id="email"
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder={t('emailPlaceholder')}
               aria-invalid={Boolean(errors.email)}
               required
             />
-            <FieldError>{errors.email}</FieldError>
+            <FieldError>{validationMessage(errors.email)}</FieldError>
           </Field>
           <Field data-invalid={Boolean(errors.password)}>
-            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <FieldLabel htmlFor="password">{t('password')}</FieldLabel>
             <Input
               id="password"
               name="password"
@@ -96,10 +107,10 @@ function LoginPage() {
               aria-invalid={Boolean(errors.password)}
               required
             />
-            <FieldError>{errors.password}</FieldError>
+            <FieldError>{validationMessage(errors.password)}</FieldError>
           </Field>
           <Button type="submit" disabled={pending}>
-            {pending ? 'Signing in…' : 'Sign in'}
+            {pending ? t('signingIn') : t('signIn')}
           </Button>
         </FieldGroup>
       </form>

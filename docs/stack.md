@@ -18,6 +18,7 @@ stable release at that date.
 | `tailwindcss`                  | 4.3.5         | Styling                                           |
 | `shadcn`                       | 4.24.1        | Component registry CLI (style `radix-nova`)       |
 | `zod`                          | 4.6.7         | Validation (env, forms, search params)            |
+| `use-intl`                     | 4.16.2        | i18n (English, Simplified Chinese)                |
 | `typescript`                   | 7.1.2         | Type checking (native compiler)                   |
 | `@biomejs/biome`               | 2.6.11        | Lint + format                                     |
 | `vitest`                       | 5.1.2         | Unit / integration tests                          |

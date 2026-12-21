@@ -1,6 +1,7 @@
 import { useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -16,10 +17,14 @@ import {
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth/client'
+import { useApiErrorMessage } from '@/lib/i18n/use-messages'
 
 const CONFIRMATION = 'delete my account'
 
 export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
+  const t = useTranslations('account.delete')
+  const tu = useTranslations('ui')
+  const apiError = useApiErrorMessage()
   const router = useRouter()
   const [confirmation, setConfirmation] = useState('')
   const [pending, setPending] = useState(false)
@@ -33,12 +38,10 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
     )
     if (error) {
       setPending(false)
-      toast.error(
-        error.message ?? 'Could not delete your account. Sign out and back in, then try again.',
-      )
+      toast.error(apiError(error, t('failed')))
       return
     }
-    toast.success('Your account has been deleted.')
+    toast.success(t('deleted'))
     await router.navigate({ to: '/', replace: true })
     await router.invalidate()
   }
@@ -46,28 +49,24 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
   return (
     <Card className="border-destructive/40">
       <CardHeader>
-        <CardTitle>Delete account</CardTitle>
-        <CardDescription>
-          Permanently delete your account and all associated data. This cannot be undone.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <Dialog onOpenChange={() => setConfirmation('')}>
           <DialogTrigger asChild>
-            <Button variant="destructive">Delete account</Button>
+            <Button variant="destructive">{t('button')}</Button>
           </DialogTrigger>
           <DialogContent>
             <form onSubmit={onSubmit} className="grid gap-6">
               <DialogHeader>
-                <DialogTitle>Delete your account?</DialogTitle>
-                <DialogDescription>
-                  All of your data will be removed immediately. This action cannot be undone.
-                </DialogDescription>
+                <DialogTitle>{t('dialogTitle')}</DialogTitle>
+                <DialogDescription>{t('dialogDescription')}</DialogDescription>
               </DialogHeader>
               <FieldGroup>
                 {hasPassword ? (
                   <Field>
-                    <FieldLabel htmlFor="delete-password">Password</FieldLabel>
+                    <FieldLabel htmlFor="delete-password">{t('password')}</FieldLabel>
                     <Input
                       id="delete-password"
                       name="password"
@@ -79,7 +78,9 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
                 ) : null}
                 <Field>
                   <FieldLabel htmlFor="delete-confirmation">
-                    Type <span className="font-mono">{CONFIRMATION}</span> to confirm
+                    {t.rich('confirmLabel', {
+                      phrase: () => <span className="font-mono">{CONFIRMATION}</span>,
+                    })}
                   </FieldLabel>
                   <Input
                     id="delete-confirmation"
@@ -87,13 +88,13 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
                     onChange={(event) => setConfirmation(event.target.value)}
                     autoComplete="off"
                   />
-                  <FieldDescription>This permanently removes your account.</FieldDescription>
+                  <FieldDescription>{t('confirmHint')}</FieldDescription>
                 </Field>
               </FieldGroup>
               <DialogFooter>
                 <DialogClose asChild>
                   <Button type="button" variant="outline">
-                    Cancel
+                    {tu('cancel')}
                   </Button>
                 </DialogClose>
                 <Button
@@ -101,7 +102,7 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
                   variant="destructive"
                   disabled={pending || confirmation.trim().toLowerCase() !== CONFIRMATION}
                 >
-                  {pending ? 'Deleting…' : 'Delete account'}
+                  {pending ? t('deleting') : t('button')}
                 </Button>
               </DialogFooter>
             </form>

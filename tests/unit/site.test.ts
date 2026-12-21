@@ -9,7 +9,7 @@ describe('pricing plans', () => {
   })
 
   it('links the free plan to GitHub and each Pro plan to its Polar checkout', () => {
-    const links = Object.fromEntries(pricingPlans.map((plan) => [plan.id, plan.cta.href]))
+    const links = Object.fromEntries(pricingPlans.map((plan) => [plan.id, plan.href]))
     expect(links).toEqual({
       free: siteConfig.links.github,
       solo: siteConfig.links.buySolo,

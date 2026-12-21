@@ -1,13 +1,14 @@
 import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslations } from 'use-intl'
 import { GitHubIcon, GoogleIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { authClient } from '@/lib/auth/client'
-import { providerLabel } from '@/lib/auth/provider-labels'
 import type { SocialProvider } from '@/lib/auth/providers'
+import { useApiErrorMessage, useProviderLabel } from '@/lib/i18n/use-messages'
 import type { LinkedAccount } from '@/server/account.functions'
 
 const ICONS: Record<SocialProvider, typeof GitHubIcon> = { github: GitHubIcon, google: GoogleIcon }
@@ -19,6 +20,9 @@ type ConnectedAccountsProps = {
 }
 
 export function ConnectedAccounts({ availableProviders, linkedAccounts }: ConnectedAccountsProps) {
+  const t = useTranslations('account.connected')
+  const apiError = useApiErrorMessage()
+  const providerLabel = useProviderLabel()
   const router = useRouter()
   const [pending, setPending] = useState<SocialProvider | null>(null)
 
@@ -31,7 +35,7 @@ export function ConnectedAccounts({ availableProviders, linkedAccounts }: Connec
     setPending(provider)
     const { error } = await authClient.linkSocial({ provider, callbackURL: '/settings' })
     if (error) {
-      toast.error(error.message ?? `Could not connect ${providerLabel(provider)}.`)
+      toast.error(apiError(error, t('connectFailed', { provider: providerLabel(provider) })))
       setPending(null)
     }
   }
@@ -41,18 +45,18 @@ export function ConnectedAccounts({ availableProviders, linkedAccounts }: Connec
     const { error } = await authClient.unlinkAccount({ accountId })
     setPending(null)
     if (error) {
-      toast.error(error.message ?? `Could not disconnect ${providerLabel(provider)}.`)
+      toast.error(apiError(error, t('disconnectFailed', { provider: providerLabel(provider) })))
       return
     }
-    toast.success(`${providerLabel(provider)} disconnected.`)
+    toast.success(t('disconnected', { provider: providerLabel(provider) }))
     await router.invalidate()
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Connected accounts</CardTitle>
-        <CardDescription>Sign in faster with an account you already have.</CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
         {availableProviders.map((provider) => {
@@ -66,17 +70,17 @@ export function ConnectedAccounts({ availableProviders, linkedAccounts }: Connec
               <div className="flex items-center gap-3">
                 <Icon className="size-5" />
                 <span className="font-medium text-sm">{providerLabel(provider)}</span>
-                {linked ? <Badge variant="secondary">Connected</Badge> : null}
+                {linked ? <Badge variant="secondary">{t('connected')}</Badge> : null}
               </div>
               {linked ? (
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={!canUnlink || pending !== null}
-                  title={canUnlink ? undefined : 'Add another sign-in method first'}
+                  title={canUnlink ? undefined : t('addAnotherFirst')}
                   onClick={() => void disconnect(provider, linked.id)}
                 >
-                  Disconnect
+                  {t('disconnect')}
                 </Button>
               ) : (
                 <Button
@@ -85,7 +89,7 @@ export function ConnectedAccounts({ availableProviders, linkedAccounts }: Connec
                   disabled={pending !== null}
                   onClick={() => void connect(provider)}
                 >
-                  Connect
+                  {t('connect')}
                 </Button>
               )}
             </div>
