@@ -86,10 +86,30 @@ describe('email & password authentication', () => {
     const signOut = await ctx.request('/sign-out', { body: {}, cookie })
     expect(signOut.status).toBe(200)
 
-    // Replay only the old session token (no cookie cache): the session must be gone.
+    // Replay the old session token: the session must be gone.
     const sessionToken = cookie.split('; ').find((c) => c.startsWith('better-auth.session_token='))
     const sessionResponse = await ctx.request('/get-session', { cookie: sessionToken })
     expect(await sessionResponse.json()).toBeNull()
+  })
+
+  it('signs other devices out immediately when they are revoked', async () => {
+    const signUp = await ctx.request('/sign-up/email', { body: credentials })
+    const thisDevice = cookieFrom(signUp)
+    const signIn = await ctx.request('/sign-in/email', {
+      body: { email: credentials.email, password: credentials.password },
+    })
+    // The full cookie set a browser would send, including any session cache cookie.
+    const otherDevice = cookieFrom(signIn)
+    const before = await ctx.request('/get-session', { cookie: otherDevice })
+    expect((await before.json())?.user.email).toBe(credentials.email)
+
+    const revoke = await ctx.request('/revoke-other-sessions', { body: {}, cookie: thisDevice })
+    expect(revoke.status).toBe(200)
+
+    const after = await ctx.request('/get-session', { cookie: otherDevice })
+    expect(await after.json()).toBeNull()
+    const current = await ctx.request('/get-session', { cookie: thisDevice })
+    expect((await current.json())?.user.email).toBe(credentials.email)
   })
 
   it('returns no session for anonymous requests', async () => {

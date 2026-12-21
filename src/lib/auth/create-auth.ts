@@ -44,8 +44,11 @@ export function createAuth({ db, env }: CreateAuthOptions) {
       deleteUser: { enabled: true },
     },
     session: {
-      // Cache the session in a signed cookie for 5 minutes to skip a DB read per request.
-      cookieCache: { enabled: true, maxAge: 5 * 60 },
+      // No cookie cache: every session check reads the session table (one indexed query), so
+      // signing out, "sign out other sessions" and password changes take effect immediately
+      // on every device. A cookie cache would save that query but keep revoked sessions
+      // working until the cache expires.
+      cookieCache: { enabled: false },
     },
     advanced: {
       // The Drizzle schema ships relations, so Better Auth can use joins.
