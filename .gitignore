@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+.output/
+.nitro/
+.tanstack/
+.vercel/
+.netlify/
+dist/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# local database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# misc
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
