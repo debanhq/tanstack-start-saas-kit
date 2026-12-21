@@ -9,7 +9,16 @@ export type DatabaseOptions = {
 }
 
 export function createDb({ url, authToken }: DatabaseOptions) {
-  const client = createClient({ url, authToken })
+  // Local SQLite files get a single connection: libSQL 0.18 pools up to 20 connections per
+  // file, and SQLite allows one writer at a time, so concurrent requests writing through
+  // different connections fail with SQLITE_BUSY. libSQL runs file queries synchronously, so
+  // one connection serializes them at no cost. The busy timeout covers other processes (a
+  // migration, a backup) holding the lock. Remote libSQL (Turso) keeps the default pool.
+  const client = createClient({
+    url,
+    authToken,
+    ...(url.startsWith('file:') ? { concurrency: 1, timeout: 5000 } : {}),
+  })
   return drizzle(client, { schema })
 }
 
