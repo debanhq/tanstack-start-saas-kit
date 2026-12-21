@@ -30,4 +30,10 @@ describe('parseServerEnv', () => {
         .BETTER_AUTH_SECRET,
     ).toHaveLength(32)
   })
+
+  it('accepts only "true" or "false" for AUTH_RATE_LIMIT', () => {
+    expect(parseServerEnv({ AUTH_RATE_LIMIT: 'false' }).AUTH_RATE_LIMIT).toBe('false')
+    expect(parseServerEnv({ AUTH_RATE_LIMIT: '' }).AUTH_RATE_LIMIT).toBeUndefined()
+    expect(() => parseServerEnv({ AUTH_RATE_LIMIT: 'yes' })).toThrow(/AUTH_RATE_LIMIT/)
+  })
 })

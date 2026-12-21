@@ -46,7 +46,8 @@ export function createAuth({ db, env }: CreateAuthOptions) {
       database: { joins: true },
     },
     rateLimit: {
-      enabled: env.NODE_ENV === 'production',
+      // In-memory limiter (per server instance). See docs/deployment.md for multi-instance setups.
+      enabled: env.AUTH_RATE_LIMIT ? env.AUTH_RATE_LIMIT === 'true' : env.NODE_ENV === 'production',
     },
     // Must stay last: lets Better Auth set cookies through TanStack Start.
     plugins: [tanstackStartCookies()],

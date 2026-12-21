@@ -18,6 +18,11 @@ export const serverEnvSchema = z
     DATABASE_AUTH_TOKEN: optionalString,
     BETTER_AUTH_SECRET: optionalString,
     BETTER_AUTH_URL: optionalString.pipe(z.url().optional()),
+    /** Override Better Auth rate limiting. Defaults to on in production, off elsewhere. */
+    AUTH_RATE_LIMIT: z.preprocess(
+      (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+      z.enum(['true', 'false']).optional(),
+    ),
     GITHUB_CLIENT_ID: optionalString,
     GITHUB_CLIENT_SECRET: optionalString,
     GOOGLE_CLIENT_ID: optionalString,
