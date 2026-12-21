@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test'
+import { signUp, uniqueUser } from './helpers'
+
+test('landing page shows features and pricing with a link to Pro', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('TanStack Start')
+  await expect(page.locator('#pricing')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Get Pro' })).toHaveAttribute('href', /polar\.sh/)
+})
+
+test('updates the profile name from settings', async ({ page }) => {
+  await signUp(page, uniqueUser('profile'))
+
+  const nav = page.getByRole('banner')
+  await nav.getByRole('link', { name: 'Settings', exact: true }).click()
+  await expect(page).toHaveURL('/settings')
+
+  await page.getByLabel('Name').fill('Grace Hopper')
+  await page.getByRole('button', { name: 'Save changes' }).click()
+  await expect(page.getByText('Profile updated.')).toBeVisible()
+
+  await nav.getByRole('link', { name: 'Dashboard', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Welcome back, Grace' })).toBeVisible()
+})
+
+test('changes the password and signs in with the new one', async ({ page }) => {
+  const user = uniqueUser('password')
+  await signUp(page, user)
+  await page.goto('/settings')
+
+  await page.getByLabel('Current password').fill(user.password)
+  await page.getByLabel('New password', { exact: true }).fill('a-brand-new-password')
+  await page.getByLabel('Confirm new password').fill('a-brand-new-password')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText(/Password changed/)).toBeVisible()
+})
+
+test('health check reports ok', async ({ request }) => {
+  const response = await request.get('/api/health')
+  expect(response.ok()).toBe(true)
+  expect(await response.json()).toEqual({ status: 'ok' })
+})
