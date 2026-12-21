@@ -176,7 +176,7 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 | Audit log                                           |               —               |                ✅                |
 | Super-admin console                                 |               —               |                ✅                |
 | Email templates (React Email)                       |               —               |                ✅                |
-| i18n: English + Simplified Chinese                  |               ✅               |                ✅                |
+| i18n: English + Simplified Chinese                  |              ✅               |                ✅                |
 | Databases                                           |        SQLite / libSQL        | SQLite / libSQL, Postgres (Neon) |
 | Docker deployment                                   |               —               |                ✅                |
 | Cloudflare Workers                                  |               —               |      Build + deploy config       |
