@@ -47,6 +47,8 @@ Migrations run at start, not as a Railway
 [pre-deploy command](https://docs.railway.com/guides/pre-deploy-command), because pre-deploy
 commands run without the service's volumes. With `DATABASE_URL=file:/data/app.db` a pre-deploy
 migration would fail, or write to a throwaway file while the real database stays empty.
+`/api/health` returns 503 with `"reason": "not_migrated"` until the database has every
+migration bundled with the build, so a deploy that skipped migrations never goes live.
 Already-applied migrations are skipped, so running them on every start is safe. If a migration
 fails, the server does not start, the deployment fails its health check and the error is in the
 deploy logs.
