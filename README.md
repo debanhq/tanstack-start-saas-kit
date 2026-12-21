@@ -194,6 +194,16 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 - Checkout runs on Polar. The seller name shown on the checkout page is **"Deban"**: that is
   the Polar account of Mvoties.
 
+## Tutorials
+
+Step-by-step guides built on this kit:
+
+- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://debanian.github.io/tutorials/tanstack-start-better-auth-protected-routes/)
+- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://debanian.github.io/tutorials/tanstack-start-better-auth-middleware/)
+- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://debanian.github.io/tutorials/better-auth-tanstack-start-cookies/)
+- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://debanian.github.io/tutorials/better-auth-account-settings-tanstack-start/)
+- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://debanian.github.io/tutorials/tanstack-start-better-auth-drizzle-railway/)
+
 ## Tech stack & versions
 
 See [docs/stack.md](docs/stack.md) for exact versions, links to the official integration
