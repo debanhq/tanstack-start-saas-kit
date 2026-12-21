@@ -32,6 +32,12 @@ export function createAuth({ db, env }: CreateAuthOptions) {
       accountLinking: {
         enabled: true,
         trustedProviders: ['github', 'google'],
+        // Only auto-link a social sign-in to an existing account whose email is verified.
+        // Email/password sign-up does not verify addresses, so without this anyone could
+        // register with someone else's email and take over their account once the real owner
+        // signs in with GitHub or Google. Better Auth defaults to true; pinned on purpose.
+        // Covered by tests/integration/account-linking.test.ts.
+        requireLocalEmailVerified: true,
       },
     },
     user: {

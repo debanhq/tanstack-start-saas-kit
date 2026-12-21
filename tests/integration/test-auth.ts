@@ -6,13 +6,14 @@ import { parseServerEnv } from '@/lib/env'
 export const BASE_URL = 'http://localhost:3000'
 
 /** A fresh Better Auth instance backed by its own in-memory SQLite database. */
-export async function createTestAuth() {
+export async function createTestAuth(extraEnv: Record<string, string> = {}) {
   const db = createDb({ url: ':memory:' })
   await migrate(db, { migrationsFolder: 'drizzle' })
   const env = parseServerEnv({
     NODE_ENV: 'test',
     BETTER_AUTH_URL: BASE_URL,
     BETTER_AUTH_SECRET: 'test-secret-test-secret-test-secret-0000',
+    ...extraEnv,
   })
   const auth = createAuth({ db, env })
 
