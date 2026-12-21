@@ -1,0 +1,41 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { ConnectedAccounts } from '@/components/settings/connected-accounts'
+import { DeleteAccount } from '@/components/settings/delete-account'
+import { PasswordForm } from '@/components/settings/password-form'
+import { ProfileForm } from '@/components/settings/profile-form'
+import { SessionsCard } from '@/components/settings/sessions-card'
+import { getAccountOverview } from '@/server/account.functions'
+import { getAuthProviders } from '@/server/session.functions'
+
+export const Route = createFileRoute('/_app/settings')({
+  head: () => ({ meta: [{ title: 'Settings' }] }),
+  loader: async () => {
+    const [overview, providers] = await Promise.all([getAccountOverview(), getAuthProviders()])
+    return { overview, providers }
+  },
+  component: SettingsPage,
+})
+
+function SettingsPage() {
+  const { session } = Route.useRouteContext()
+  const { overview, providers } = Route.useLoaderData()
+
+  return (
+    <div className="grid gap-8">
+      <div>
+        <h1 className="font-semibold text-2xl tracking-tight">Settings</h1>
+        <p className="text-muted-foreground">Manage your profile, sign-in methods and security.</p>
+      </div>
+      <div className="grid gap-6">
+        <ProfileForm user={session.user} />
+        <PasswordForm hasPassword={overview.hasPassword} />
+        <ConnectedAccounts
+          availableProviders={providers}
+          linkedAccounts={overview.linkedAccounts}
+        />
+        <SessionsCard activeSessions={overview.activeSessions} />
+        <DeleteAccount hasPassword={overview.hasPassword} />
+      </div>
+    </div>
+  )
+}
