@@ -11,10 +11,8 @@ const optionalString = z.preprocess(
 export const serverEnvSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-    DATABASE_URL: z.preprocess(
-      (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
-      z.string().default('file:local.db'),
-    ),
+    /** Required in production. Defaults to `file:local.db` everywhere else. */
+    DATABASE_URL: optionalString,
     DATABASE_AUTH_TOKEN: optionalString,
     BETTER_AUTH_SECRET: optionalString,
     BETTER_AUTH_URL: optionalString.pipe(z.url().optional()),
@@ -38,9 +36,26 @@ export const serverEnvSchema = z
           'BETTER_AUTH_SECRET must be set to at least 32 characters in production. Generate one with `npx auth@latest secret`.',
       })
     }
+    if (!env.BETTER_AUTH_URL) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['BETTER_AUTH_URL'],
+        message:
+          'BETTER_AUTH_URL must be set to the public URL of the app in production, e.g. https://app.example.com.',
+      })
+    }
+    if (!env.DATABASE_URL) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['DATABASE_URL'],
+        message:
+          'DATABASE_URL must be set in production (file:/data/app.db on a persistent volume, or libsql://… for Turso).',
+      })
+    }
   })
+  .transform((env) => ({ ...env, DATABASE_URL: env.DATABASE_URL ?? 'file:local.db' }))
 
-export type ServerEnv = z.infer<typeof serverEnvSchema>
+export type ServerEnv = z.output<typeof serverEnvSchema>
 
 /**
  * Parse and validate server environment variables.

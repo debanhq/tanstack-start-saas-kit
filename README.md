@@ -19,7 +19,7 @@ documentation, and lint, typecheck, unit, integration and E2E tests all run in C
   delete account
 - **Landing page** with features, editions and FAQ
 - **shadcn/ui + Tailwind CSS v4**, light/dark/system theme with no flash on load
-- **Type-safe env** validated with zod. In production, a missing or weak secret fails every request with a clear error instead of running insecurely
+- **Type-safe env** validated with zod. In production, a missing or weak secret, a missing `BETTER_AUTH_URL` or a missing `DATABASE_URL` fails every request, with a clear error in the server log, instead of running insecurely or on a throwaway database
 - **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
   against a real in-memory DB) and Playwright E2E, all run by GitHub Actions
 - **Deploy** to Railway, Vercel, Netlify or any Node host; includes a `/api/health` endpoint

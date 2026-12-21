@@ -11,13 +11,18 @@ Every deployment needs:
 | Variable                | Notes                                                                                                             |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `BETTER_AUTH_SECRET`    | Required in production, 32+ chars. `openssl rand -base64 32`                                                      |
-| `BETTER_AUTH_URL`       | Public URL, e.g. `https://app.example.com`                                                                        |
-| `DATABASE_URL`          | `file:/data/app.db` (persistent disk) or `libsql://…` (Turso)                                                     |
+| `BETTER_AUTH_URL`       | Required in production. Public URL, e.g. `https://app.example.com`                                                |
+| `DATABASE_URL`          | Required in production. `file:/data/app.db` (persistent disk) or `libsql://…` (Turso)                             |
 | `DATABASE_AUTH_TOKEN`   | Turso only                                                                                                        |
 | `GITHUB_*` / `GOOGLE_*` | Optional. Add the production callback URL to each OAuth app: `https://<your-domain>/api/auth/callback/<provider>` |
 
 Run migrations before each release with `npm run db:migrate`. It is a plain Node script that only
-needs production dependencies. Run it where the database is reachable: with a `file:` URL on a
+needs production dependencies.
+
+With `NODE_ENV=production`, a missing `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` or `DATABASE_URL`
+is an error: every request (including `/api/health`) fails with a 500, the server log names
+the missing variable, and
+`npm run db:migrate` exits instead of creating a throwaway `local.db`. Run it where the database is reachable: with a `file:` URL on a
 volume, that means in the running service (Railway does this at start, see below), not in a
 separate build or pre-deploy container.
 

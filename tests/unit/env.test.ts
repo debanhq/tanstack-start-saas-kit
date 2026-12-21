@@ -20,15 +20,35 @@ describe('parseServerEnv', () => {
     expect(() => parseServerEnv({ BETTER_AUTH_URL: 'not a url' })).toThrow(/BETTER_AUTH_URL/)
   })
 
+  const production = {
+    NODE_ENV: 'production',
+    BETTER_AUTH_SECRET: 'x'.repeat(32),
+    BETTER_AUTH_URL: 'https://app.example.com',
+    DATABASE_URL: 'file:/data/app.db',
+  }
+
+  it('accepts a complete production configuration', () => {
+    const env = parseServerEnv(production)
+    expect(env.BETTER_AUTH_SECRET).toHaveLength(32)
+    expect(env.DATABASE_URL).toBe('file:/data/app.db')
+  })
+
   it('requires a strong BETTER_AUTH_SECRET in production', () => {
-    expect(() => parseServerEnv({ NODE_ENV: 'production' })).toThrow(/BETTER_AUTH_SECRET/)
-    expect(() => parseServerEnv({ NODE_ENV: 'production', BETTER_AUTH_SECRET: 'short' })).toThrow(
+    expect(() => parseServerEnv({ ...production, BETTER_AUTH_SECRET: undefined })).toThrow(
+      /BETTER_AUTH_SECRET/,
+    )
+    expect(() => parseServerEnv({ ...production, BETTER_AUTH_SECRET: 'short' })).toThrow(
       /at least 32 characters/,
     )
-    expect(
-      parseServerEnv({ NODE_ENV: 'production', BETTER_AUTH_SECRET: 'x'.repeat(32) })
-        .BETTER_AUTH_SECRET,
-    ).toHaveLength(32)
+  })
+
+  it('requires BETTER_AUTH_URL in production', () => {
+    expect(() => parseServerEnv({ ...production, BETTER_AUTH_URL: '' })).toThrow(/BETTER_AUTH_URL/)
+  })
+
+  it('requires DATABASE_URL in production instead of falling back to local.db', () => {
+    expect(() => parseServerEnv({ ...production, DATABASE_URL: undefined })).toThrow(/DATABASE_URL/)
+    expect(() => parseServerEnv({ ...production, DATABASE_URL: ' ' })).toThrow(/DATABASE_URL/)
   })
 
   it('accepts only "true" or "false" for AUTH_RATE_LIMIT', () => {
