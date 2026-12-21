@@ -7,6 +7,9 @@ import { themeInitScript } from '@/lib/theme'
 import appCss from '@/styles.css?url'
 
 export const Route = createRootRoute({
+  // Pages are rendered per user (session-dependent), so shared caches and CDNs must not
+  // store them. See the TanStack Start authentication guide.
+  headers: () => ({ 'Cache-Control': 'private, no-store' }),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },

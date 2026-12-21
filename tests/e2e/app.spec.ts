@@ -39,6 +39,13 @@ test('changes the password and signs in with the new one', async ({ page }) => {
   await expect(page.getByText(/Password changed/)).toBeVisible()
 })
 
+test('server-rendered pages are not stored by shared caches', async ({ request }) => {
+  for (const path of ['/', '/login']) {
+    const response = await request.get(path)
+    expect(response.headers()['cache-control']).toBe('private, no-store')
+  }
+})
+
 test('health check reports ok', async ({ request }) => {
   const response = await request.get('/api/health')
   expect(response.ok()).toBe(true)
