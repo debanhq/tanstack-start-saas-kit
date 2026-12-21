@@ -13,8 +13,8 @@ test('capture README screenshots', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.screenshot({ path: `${OUT}/landing.png` })
 
-  await page.locator('#pricing').scrollIntoViewIfNeeded()
-  await page.locator('#pricing').screenshot({ path: `${OUT}/pricing.png` })
+  await page.locator('#editions').scrollIntoViewIfNeeded()
+  await page.locator('#editions').screenshot({ path: `${OUT}/editions.png` })
 
   await page.goto('/login')
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()

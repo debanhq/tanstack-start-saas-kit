@@ -9,23 +9,23 @@ export const siteConfig = {
     'Production-ready TanStack Start starter with Better Auth, Drizzle ORM and shadcn/ui. Ship your B2B SaaS without rebuilding auth, settings and deployment from scratch.',
   links: {
     github: 'https://github.com/mvoties/tanstack-start-saas-kit',
-    // TODO: replace with the Polar checkout URL once the Pro edition is live.
-    pro: 'https://polar.sh/mvoties',
   },
 } as const
 
 export type PricingPlan = {
   id: 'free' | 'pro' | 'team'
   name: string
-  price: string
-  /** Optional strikethrough price, e.g. while an early-bird discount runs. */
-  compareAtPrice?: string
+  /** Omitted for editions that are not released yet. */
+  price?: string
   cadence: string
   description: string
   features: string[]
-  cta: { label: string; href: string; external: boolean }
+  /** Omitted for editions that are not available yet. */
+  cta?: { label: string; href: string }
   highlighted?: boolean
 }
+
+export const COMING_SOON = 'Coming soon — watch this repo for the release'
 
 export const pricingPlans: PricingPlan[] = [
   {
@@ -42,14 +42,12 @@ export const pricingPlans: PricingPlan[] = [
       'Vitest, Playwright and GitHub Actions CI',
       'One-click deploys (Railway, Vercel, Netlify)',
     ],
-    cta: { label: 'Clone on GitHub', href: siteConfig.links.github, external: true },
+    cta: { label: 'Clone on GitHub', href: siteConfig.links.github },
   },
   {
     id: 'pro',
     name: 'Pro',
-    price: '$99',
-    compareAtPrice: '$149',
-    cadence: 'one-time, early-bird',
+    cadence: COMING_SOON,
     description: 'Multi-tenant B2B features you would otherwise spend months on.',
     features: [
       'Organizations / workspaces with RBAC',
@@ -60,14 +58,12 @@ export const pricingPlans: PricingPlan[] = [
       'Email templates and i18n',
       'Cloudflare Workers and Docker deploys',
     ],
-    cta: { label: 'Get Pro', href: siteConfig.links.pro, external: true },
     highlighted: true,
   },
   {
     id: 'team',
     name: 'Team',
-    price: '$249',
-    cadence: 'one-time',
+    cadence: COMING_SOON,
     description: 'Pro for your whole team, with unlimited projects.',
     features: [
       'Everything in Pro',
@@ -75,6 +71,5 @@ export const pricingPlans: PricingPlan[] = [
       'Unlimited commercial projects',
       'Priority issue support',
     ],
-    cta: { label: 'Get Team', href: siteConfig.links.pro, external: true },
   },
 ]

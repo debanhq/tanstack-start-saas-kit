@@ -1,11 +1,15 @@
 import { expect, test } from '@playwright/test'
 import { signUp, uniqueUser } from './helpers'
 
-test('landing page shows features and pricing with a link to Pro', async ({ page }) => {
+test('landing page shows features and editions, with paid editions coming soon', async ({
+  page,
+}) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('TanStack Start')
-  await expect(page.locator('#pricing')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Get Pro' })).toHaveAttribute('href', /polar\.sh/)
+  const editions = page.locator('#editions')
+  await expect(editions).toBeVisible()
+  await expect(editions.getByText('Coming soon — watch this repo for the release')).toHaveCount(2)
+  await expect(editions.getByRole('link')).toHaveCount(1)
 })
 
 test('updates the profile name from settings', async ({ page }) => {

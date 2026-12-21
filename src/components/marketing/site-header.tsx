@@ -13,8 +13,8 @@ export function SiteHeader({ isSignedIn }: { isSignedIn: boolean }) {
             <a href="#features" className="transition-colors hover:text-foreground">
               Features
             </a>
-            <a href="#pricing" className="transition-colors hover:text-foreground">
-              Pricing
+            <a href="#editions" className="transition-colors hover:text-foreground">
+              Editions
             </a>
             <a href="#faq" className="transition-colors hover:text-foreground">
               FAQ

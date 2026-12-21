@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pricingPlans, siteConfig } from '@/lib/site'
+import { COMING_SOON, pricingPlans, siteConfig } from '@/lib/site'
 
 describe('pricing plans', () => {
   it('has unique plan IDs and exactly one highlighted plan', () => {
@@ -8,10 +8,14 @@ describe('pricing plans', () => {
     expect(pricingPlans.filter((plan) => plan.highlighted)).toHaveLength(1)
   })
 
-  it('links paid plans to the Pro checkout and the free plan to GitHub', () => {
+  it('links the free plan to GitHub and marks paid plans as coming soon without a link', () => {
     for (const plan of pricingPlans) {
-      const expected = plan.id === 'free' ? siteConfig.links.github : siteConfig.links.pro
-      expect(plan.cta.href).toBe(expected)
+      if (plan.id === 'free') {
+        expect(plan.cta?.href).toBe(siteConfig.links.github)
+      } else {
+        expect(plan.cta).toBeUndefined()
+        expect(plan.cadence).toBe(COMING_SOON)
+      }
     }
   })
 })

@@ -15,9 +15,9 @@ const faqs = [
       'No. Email and password works out of the box. Add OAuth credentials to your .env when you are ready and the buttons appear automatically.',
   },
   {
-    question: 'What does Pro add?',
+    question: 'What will Pro add?',
     answer:
-      'Organizations with RBAC, invitations, Stripe per-seat and usage billing with idempotent webhooks and a customer portal, audit logs, an admin console, email templates, i18n and Cloudflare Workers + Docker deploys.',
+      'Pro is coming soon (watch this repo for the release). It will add organizations with RBAC, invitations, Stripe per-seat and usage billing with idempotent webhooks and a customer portal, audit logs, an admin console, email templates, i18n and Cloudflare Workers + Docker deploys.',
   },
 ]
 

@@ -11,9 +11,6 @@ export function SiteFooter() {
           <a href={siteConfig.links.github} className="hover:text-foreground">
             GitHub
           </a>
-          <a href={siteConfig.links.pro} className="hover:text-foreground">
-            Pro edition
-          </a>
         </nav>
       </div>
     </footer>

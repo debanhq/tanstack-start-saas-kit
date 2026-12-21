@@ -17,7 +17,7 @@ documentation, and lint, typecheck, unit, integration and E2E tests all run in C
 - **Dashboard** with account overview and a getting-started checklist
 - **Settings**: profile, password change, connected accounts, sign out other sessions,
   delete account
-- **Landing page** with features, pricing and FAQ
+- **Landing page** with features, editions and FAQ
 - **shadcn/ui + Tailwind CSS v4**, light/dark/system theme with no flash on load
 - **Type-safe env** validated with zod. In production, a missing or weak secret fails every request with a clear error instead of running insecurely
 - **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
@@ -60,7 +60,7 @@ reach the dashboard.
 | **Settings**                               | **Dark mode**                                                  |
 | ![Settings](docs/screenshots/settings.png) | ![Dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
 
-![Pricing section](docs/screenshots/pricing.png)
+![Editions section](docs/screenshots/editions.png)
 
 To regenerate them, run `npm run screenshots`.
 
@@ -134,32 +134,31 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
 
 ## Free vs Pro
 
-The free kit is a complete single-tenant app. The **Pro** edition, sold separately, adds the
-multi-tenant features B2B customers expect.
+The free kit is a complete single-tenant app. **Pro** and **Team** editions with the
+multi-tenant features B2B customers expect are planned.
 
-|                                                     | Free (this repo) | Pro |
-| --------------------------------------------------- | :--------------: | :-: |
-| TanStack Start + Better Auth + Drizzle + shadcn/ui  |        ✅        | ✅  |
-| Email/password + GitHub/Google OAuth                |        ✅        | ✅  |
-| Dashboard, profile & account settings               |        ✅        | ✅  |
-| Landing page with pricing                           |        ✅        | ✅  |
-| TypeScript strict, Biome, Vitest, GitHub Actions CI |        ✅        | ✅  |
-| Playwright E2E for sign-up / sign-in                |        ✅        | ✅  |
-| Deploy to Railway / Vercel / Netlify / Node         |        ✅        | ✅  |
-| Organizations / workspaces (multi-tenant)           |        —         | ✅  |
-| Role-based access control (RBAC)                    |        —         | ✅  |
-| Member invitations                                  |        —         | ✅  |
-| Stripe Billing: per-seat and usage-based            |        —         | ✅  |
-| Idempotent Stripe webhooks + customer portal        |        —         | ✅  |
-| Audit log                                           |        —         | ✅  |
-| Admin console                                       |        —         | ✅  |
-| Transactional email templates                       |        —         | ✅  |
-| Internationalization (i18n)                         |        —         | ✅  |
-| Cloudflare Workers **and** Docker deployments       |        —         | ✅  |
-| E2E test suite covering every Pro flow              |        —         | ✅  |
+- **Pro**: Coming soon — watch this repo for the release
+- **Team**: Coming soon — watch this repo for the release
 
-👉 **[Get Pro](https://polar.sh/mvoties)**: $149, or $99 at the early-bird price. A Team
-license is $249.
+|                                                     |       Free (this repo)        | Pro (coming soon) |
+| --------------------------------------------------- | :---------------------------: | :---------------: |
+| TanStack Start + Better Auth + Drizzle + shadcn/ui  |              ✅               |        ✅         |
+| Email/password + GitHub/Google OAuth                |              ✅               |        ✅         |
+| Dashboard, profile & account settings               |              ✅               |        ✅         |
+| Landing page with features, editions and FAQ        |              ✅               |        ✅         |
+| TypeScript strict, Biome, Vitest, GitHub Actions CI |              ✅               |        ✅         |
+| E2E tests (Playwright)                              | Basic: sign-up / sign-in flow |  Full E2E suite   |
+| Deploy to Railway / Vercel / Netlify / Node         |              ✅               |        ✅         |
+| Organizations / workspaces (multi-tenant)           |               —               |        ✅         |
+| Role-based access control (RBAC)                    |               —               |        ✅         |
+| Member invitations                                  |               —               |        ✅         |
+| Stripe Billing: per-seat and usage-based            |               —               |        ✅         |
+| Idempotent Stripe webhooks + customer portal        |               —               |        ✅         |
+| Audit log                                           |               —               |        ✅         |
+| Admin console                                       |               —               |        ✅         |
+| Transactional email templates                       |               —               |        ✅         |
+| Internationalization (i18n)                         |               —               |        ✅         |
+| Cloudflare Workers **and** Docker deployments       |               —               |        ✅         |
 
 ## Tech stack & versions
 
@@ -173,6 +172,10 @@ Issues and PRs are welcome. Before you open a PR, please run:
 ```bash
 npm run lint && npm run typecheck && npm test && npm run test:e2e
 ```
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## License
 

@@ -117,14 +117,15 @@ function DashboardPage() {
         <CardHeader>
           <CardTitle>Building for teams?</CardTitle>
           <CardDescription>
-            The Pro edition adds organizations, RBAC, invitations, Stripe per-seat billing, audit
-            logs and an admin console on top of this exact codebase.
+            A Pro edition with organizations, RBAC, invitations, Stripe per-seat billing, audit logs
+            and an admin console on top of this exact codebase is coming soon. Watch the repo for
+            the release.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="outline" asChild>
-            <a href={siteConfig.links.pro} target="_blank" rel="noreferrer">
-              See what is in Pro <ArrowUpRightIcon />
+            <a href={siteConfig.links.github} target="_blank" rel="noreferrer">
+              Watch on GitHub <ArrowUpRightIcon />
             </a>
           </Button>
         </CardContent>
