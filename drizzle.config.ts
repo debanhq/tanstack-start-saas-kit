@@ -1,0 +1,15 @@
+import { config } from 'dotenv'
+import { defineConfig } from 'drizzle-kit'
+
+config({ path: ['.env.local', '.env'], quiet: true })
+
+export default defineConfig({
+  schema: './src/db/schema.ts',
+  out: './drizzle',
+  // `turso` speaks libSQL: works for local `file:` databases and remote Turso URLs.
+  dialect: 'turso',
+  dbCredentials: {
+    url: process.env.DATABASE_URL || 'file:local.db',
+    authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+  },
+})
