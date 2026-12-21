@@ -2,7 +2,7 @@
  * Applies pending Drizzle migrations from ./drizzle.
  *
  * Plain JavaScript with production dependencies only, so it also runs on hosts
- * that prune devDependencies (e.g. as a Railway pre-deploy command):
+ * that prune devDependencies (e.g. in Railway's start command):
  *
  *   npm run db:migrate
  */

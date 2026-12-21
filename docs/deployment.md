@@ -17,7 +17,9 @@ Every deployment needs:
 | `GITHUB_*` / `GOOGLE_*` | Optional. Add the production callback URL to each OAuth app: `https://<your-domain>/api/auth/callback/<provider>` |
 
 Run migrations before each release with `npm run db:migrate`. It is a plain Node script that only
-needs production dependencies.
+needs production dependencies. Run it where the database is reachable: with a `file:` URL on a
+volume, that means in the running service (Railway does this at start, see below), not in a
+separate build or pre-deploy container.
 
 ## Which database?
 
@@ -38,8 +40,16 @@ The code is the same either way: the libSQL client handles `file:` and `libsql:/
 
 ## Railway (recommended, official TanStack hosting partner)
 
-`railway.json` is already configured: Railpack builds the app, `npm run db:migrate` runs as the
-pre-deploy command, `npm start` serves it, and `/api/health` is the health check.
+`railway.json` is already configured: Railpack builds the app, the start command runs
+`npm run db:migrate && npm start`, and `/api/health` is the health check.
+
+Migrations run at start, not as a Railway
+[pre-deploy command](https://docs.railway.com/guides/pre-deploy-command), because pre-deploy
+commands run without the service's volumes. With `DATABASE_URL=file:/data/app.db` a pre-deploy
+migration would fail, or write to a throwaway file while the real database stays empty.
+Already-applied migrations are skipped, so running them on every start is safe. If a migration
+fails, the server does not start, the deployment fails its health check and the error is in the
+deploy logs.
 
 1. Push the repo to GitHub, then create a new Railway project → **Deploy from GitHub repo**.
 2. Right-click the service → **Attach volume**, mount path `/data`.
