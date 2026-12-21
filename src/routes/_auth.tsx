@@ -6,6 +6,8 @@ import { getAuthProviders, getSession } from '@/server/session.functions'
 
 const authSearchSchema = z.object({
   redirect: z.string().optional().catch(undefined),
+  /** Set by Better Auth when an OAuth sign-in fails. */
+  error: z.string().optional().catch(undefined),
 })
 
 /** Pathless layout for sign-in/sign-up. Signed-in users are sent straight to the app. */

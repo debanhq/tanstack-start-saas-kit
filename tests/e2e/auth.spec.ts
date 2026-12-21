@@ -32,6 +32,21 @@ test.describe('authentication', () => {
     await expect(page).toHaveURL('/settings')
   })
 
+  test('explains a failed OAuth sign-in and keeps the redirect target', async ({ page }) => {
+    const user = uniqueUser('oauth-error')
+    await signUp(page, user)
+    await signOut(page)
+
+    // Where Better Auth sends the browser when a social sign-in cannot be linked.
+    await page.goto('/login?redirect=%2Fsettings&error=account_not_linked')
+    await expect(page.getByText(/An account with this email already exists/)).toBeVisible()
+
+    await page.getByLabel('Email').fill(user.email)
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page).toHaveURL('/settings')
+  })
+
   test('shows an error for a wrong password', async ({ page }) => {
     const user = uniqueUser('wrong')
     await signUp(page, user)

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { authClient } from '@/lib/auth/client'
+import { oauthErrorMessage } from '@/lib/auth/oauth-errors'
 import { type FieldErrors, safeRedirectPath, signInSchema, validateForm } from '@/lib/validation'
 
 const authRoute = getRouteApi('/_auth')
@@ -23,7 +24,7 @@ function LoginPage() {
   const redirectTo = safeRedirectPath(search.redirect)
 
   const [errors, setErrors] = useState<FieldErrors<{ email: string; password: string }>>({})
-  const [formError, setFormError] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(() => oauthErrorMessage(search.error))
   const [pending, setPending] = useState(false)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {

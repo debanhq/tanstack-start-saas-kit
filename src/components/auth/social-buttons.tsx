@@ -3,6 +3,7 @@ import { GitHubIcon, GoogleIcon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { FieldSeparator } from '@/components/ui/field'
 import { authClient } from '@/lib/auth/client'
+import { oauthErrorCallbackURL } from '@/lib/auth/oauth-errors'
 import type { SocialProvider } from '@/lib/auth/providers'
 
 const PROVIDER_META: Record<SocialProvider, { label: string; Icon: typeof GitHubIcon }> = {
@@ -28,7 +29,8 @@ export function SocialButtons({ providers, callbackURL, onError }: SocialButtons
     const { error } = await authClient.signIn.social({
       provider,
       callbackURL,
-      errorCallbackURL: '/login',
+      // Failed sign-ins land back on /login with ?error=…, keeping where the user was headed.
+      errorCallbackURL: oauthErrorCallbackURL(callbackURL),
     })
     // On success the browser is redirected to the provider, so only errors land here.
     if (error) {
