@@ -1,1 +1,179 @@
 # TanStack Start SaaS Kit
+
+A free, open-source (MIT) starter for building B2B SaaS on **TanStack Start**, with
+**Better Auth**, **Drizzle ORM** and **shadcn/ui**. Each integration follows the official
+documentation, and lint, typecheck, unit, integration and E2E tests all run in CI.
+
+![Landing page](docs/screenshots/landing.png)
+
+## Features
+
+- **TanStack Start 1.170** (stable) on React 19, Vite 8 and Nitro
+- **Better Auth**: email and password sign-in, plus GitHub and Google OAuth. A provider's
+  button only appears once its credentials are configured.
+- **Drizzle ORM on libSQL**: a local SQLite file needs no setup, and production runs on Turso
+  or a persistent volume with the same code
+- **Protected app shell** with a session guard and `authMiddleware` on server functions
+- **Dashboard** with account overview and a getting-started checklist
+- **Settings**: profile, password change, connected accounts, sign out other sessions,
+  delete account
+- **Landing page** with features, pricing and FAQ
+- **shadcn/ui + Tailwind CSS v4**, light/dark/system theme with no flash on load
+- **Type-safe env** validated with zod. In production, a missing or weak secret fails every request with a clear error instead of running insecurely
+- **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
+  against a real in-memory DB) and Playwright E2E, all run by GitHub Actions
+- **Deploy** to Railway, Vercel, Netlify or any Node host; includes a `/api/health` endpoint
+- **AI-ready**: `AGENTS.md` and `CLAUDE.md` describe the conventions for coding agents
+
+## Quick start
+
+Requirements: Node.js 22.12+ and npm.
+
+```bash
+git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app
+cd my-app
+npm install
+npm run setup   # creates .env with a generated secret and migrates local.db
+npm run dev     # http://localhost:3000
+```
+
+That is the whole setup: there is no Docker and no database server. Sign up at `/signup` to
+reach the dashboard.
+
+### Enable GitHub / Google sign-in (optional)
+
+1. Create an OAuth app:
+   - GitHub: <https://github.com/settings/developers>, callback
+     `http://localhost:3000/api/auth/callback/github`
+   - Google: <https://console.cloud.google.com/apis/credentials>, redirect URI
+     `http://localhost:3000/api/auth/callback/google`
+2. Put the client ID and secret in `.env` (`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`,
+   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) and restart `npm run dev`.
+
+`.env.example` documents every variable.
+
+## Screenshots
+
+| Sign in                                    | Dashboard                                                      |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| ![Sign in](docs/screenshots/login.png)     | ![Dashboard](docs/screenshots/dashboard.png)                   |
+| **Settings**                               | **Dark mode**                                                  |
+| ![Settings](docs/screenshots/settings.png) | ![Dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
+
+![Pricing section](docs/screenshots/pricing.png)
+
+To regenerate them, run `npm run screenshots`.
+
+## Scripts
+
+| Command                             | What it does                                                 |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `npm run dev`                       | Start the dev server on port 3000                            |
+| `npm run build` / `npm start`       | Production build in `.output/` and start it                  |
+| `npm run lint` / `npm run lint:fix` | Biome lint + format check / auto-fix                         |
+| `npm run typecheck`                 | `tsc --noEmit` (strict)                                      |
+| `npm test`                          | Vitest unit + integration tests                              |
+| `npm run test:e2e`                  | Playwright E2E against the production build                  |
+| `npm run db:generate`               | Generate a SQL migration after a schema change               |
+| `npm run db:migrate`                | Apply migrations                                             |
+| `npm run db:studio`                 | Browse the database with Drizzle Studio                      |
+| `npm run auth:generate`             | Regenerate the Better Auth schema after changing auth config |
+
+## Project structure
+
+```
+src/
+  routes/            file-based routes: landing, /login, /signup, /dashboard, /settings, /api/*
+  server/            server functions + authMiddleware
+  lib/auth/          Better Auth factory, server instance, browser client, OAuth detection
+  lib/               env validation, form schemas, site/pricing config, theme
+  db/                Drizzle client and schema
+  components/        app, marketing, settings and shadcn/ui components
+tests/               unit, integration (in-memory DB), e2e (Playwright)
+drizzle/             SQL migrations
+docs/                deployment guide, stack & sources, screenshots
+```
+
+Product name, copy and links live in `src/lib/site.ts`.
+
+## Adding your own data
+
+```ts
+// src/db/projects.ts
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { user } from './auth-schema'
+
+export const project = sqliteTable('project', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text('name').notNull(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+})
+```
+
+Re-export the new table from `src/db/schema.ts` and run `npm run db:generate && npm run db:migrate`.
+Then read it from a server function guarded by `authMiddleware`. `src/server/account.functions.ts`
+is a working example.
+
+## Deployment
+
+TanStack Start's official hosting partners include Railway and Netlify, and Nitro also targets
+Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-step guides.
+
+- **Railway** (recommended): `railway.json` is included. Attach a volume, set three
+  variables, and deploy.
+- **Vercel / Netlify**: use [Turso](https://turso.tech) for the database. No code changes are
+  needed.
+- **Any Node host**: run `npm run build && npm run db:migrate && npm start`.
+
+## Free vs Pro
+
+The free kit is a complete single-tenant app. The **Pro** edition, sold separately, adds the
+multi-tenant features B2B customers expect.
+
+|                                                     | Free (this repo) | Pro |
+| --------------------------------------------------- | :--------------: | :-: |
+| TanStack Start + Better Auth + Drizzle + shadcn/ui  |        ✅        | ✅  |
+| Email/password + GitHub/Google OAuth                |        ✅        | ✅  |
+| Dashboard, profile & account settings               |        ✅        | ✅  |
+| Landing page with pricing                           |        ✅        | ✅  |
+| TypeScript strict, Biome, Vitest, GitHub Actions CI |        ✅        | ✅  |
+| Playwright E2E for sign-up / sign-in                |        ✅        | ✅  |
+| Deploy to Railway / Vercel / Netlify / Node         |        ✅        | ✅  |
+| Organizations / workspaces (multi-tenant)           |        —         | ✅  |
+| Role-based access control (RBAC)                    |        —         | ✅  |
+| Member invitations                                  |        —         | ✅  |
+| Stripe Billing: per-seat and usage-based            |        —         | ✅  |
+| Idempotent Stripe webhooks + customer portal        |        —         | ✅  |
+| Audit log                                           |        —         | ✅  |
+| Admin console                                       |        —         | ✅  |
+| Transactional email templates                       |        —         | ✅  |
+| Internationalization (i18n)                         |        —         | ✅  |
+| Cloudflare Workers **and** Docker deployments       |        —         | ✅  |
+| E2E test suite covering every Pro flow              |        —         | ✅  |
+
+👉 **[Get Pro](https://polar.sh/mvoties)**: $149, or $99 at the early-bird price. A Team
+license is $249.
+
+## Tech stack & versions
+
+See [docs/stack.md](docs/stack.md) for exact versions, links to the official integration
+guides each piece follows, and the reasons behind the database choice.
+
+## Contributing
+
+Issues and PRs are welcome. Before you open a PR, please run:
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run test:e2e
+```
+
+## License
+
+[MIT](LICENSE) © Mvoties
