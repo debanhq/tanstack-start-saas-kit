@@ -35,6 +35,17 @@ export const changePasswordSchema = z
     message: 'New password must be different from the current one.',
   })
 
+/** First password for accounts that so far only sign in with OAuth. */
+export const setPasswordSchema = z
+  .object({
+    newPassword: password,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match.',
+  })
+
 export type FieldErrors<T> = Partial<Record<keyof T, string>>
 
 /**

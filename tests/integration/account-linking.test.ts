@@ -94,6 +94,21 @@ describe('social account linking', () => {
     expect(providers.map((row) => row.providerId)).toEqual(['credential'])
   })
 
+  it('lets an account created with Google set a password and then sign in with it', async () => {
+    const callback = await signInWithGoogle()
+    const headers = new Headers({ cookie: cookieFrom(callback) })
+
+    await ctx.auth.api.setPassword({ body: { newPassword: 'new-password-123' }, headers })
+    await expect(
+      ctx.auth.api.setPassword({ body: { newPassword: 'another-password-1' }, headers }),
+    ).rejects.toThrow()
+
+    const signIn = await ctx.request('/sign-in/email', {
+      body: { email: VICTIM_EMAIL, password: 'new-password-123' },
+    })
+    expect(signIn.status).toBe(200)
+  })
+
   it('creates a new account on a first Google sign-in', async () => {
     const callback = await signInWithGoogle()
 

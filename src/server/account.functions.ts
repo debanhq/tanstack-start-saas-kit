@@ -1,7 +1,11 @@
 import { createServerFn } from '@tanstack/react-start'
+import { getRequestHeaders } from '@tanstack/react-start/server'
+import { isAPIError } from 'better-auth/api'
 import { and, count, eq, gt } from 'drizzle-orm'
 import { db } from '@/db/index.server'
 import { account, session } from '@/db/schema'
+import { auth } from '@/lib/auth/auth.server'
+import { setPasswordSchema } from '@/lib/validation'
 import { authMiddleware } from './auth-middleware'
 
 export type LinkedAccount = {
@@ -46,4 +50,25 @@ export const getAccountOverview = createServerFn({ method: 'GET' })
       activeSessions: sessionCount[0]?.value ?? 0,
       memberSince: context.session.user.createdAt.toISOString(),
     }
+  })
+
+/**
+ * Add an email/password sign-in to an account that so far only uses OAuth.
+ * Better Auth only exposes `setPassword` on the server; it applies to the session's user
+ * and refuses to overwrite an existing password.
+ */
+export const setPassword = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .validator((data: unknown) => setPasswordSchema.parse(data))
+  .handler(async ({ data }) => {
+    try {
+      await auth.api.setPassword({
+        body: { newPassword: data.newPassword },
+        headers: getRequestHeaders(),
+      })
+    } catch (error) {
+      if (isAPIError(error)) throw new Error(error.message)
+      throw error
+    }
+    return { ok: true }
   })

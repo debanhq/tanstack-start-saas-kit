@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   changePasswordSchema,
   safeRedirectPath,
+  setPasswordSchema,
   signInSchema,
   signUpSchema,
   validateForm,
@@ -67,5 +68,26 @@ describe('safeRedirectPath', () => {
     ['javascript:alert(1)', '/dashboard'],
   ])('%s -> %s', (input, expected) => {
     expect(safeRedirectPath(input)).toBe(expected)
+  })
+})
+
+describe('setPasswordSchema', () => {
+  it('requires a long enough password that matches its confirmation', () => {
+    expect(
+      validateForm(setPasswordSchema, {
+        newPassword: 'long-enough',
+        confirmPassword: 'long-enough',
+      }).success,
+    ).toBe(true)
+    const mismatch = validateForm(setPasswordSchema, {
+      newPassword: 'long-enough',
+      confirmPassword: 'different',
+    })
+    expect(mismatch).toMatchObject({
+      success: false,
+      errors: { confirmPassword: expect.any(String) },
+    })
+    const short = validateForm(setPasswordSchema, { newPassword: 'x', confirmPassword: 'x' })
+    expect(short).toMatchObject({ success: false, errors: { newPassword: expect.any(String) } })
   })
 })

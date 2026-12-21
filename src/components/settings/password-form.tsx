@@ -22,22 +22,10 @@ const fields = [
   { name: 'confirmPassword', label: 'Confirm new password', autoComplete: 'new-password' },
 ] as const
 
-export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
+/** Change-password form. OAuth-only accounts get `SetPasswordForm` instead. */
+export function PasswordForm() {
   const [errors, setErrors] = useState<FieldErrors<PasswordValues>>({})
   const [pending, setPending] = useState(false)
-
-  if (!hasPassword) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Password</CardTitle>
-          <CardDescription>
-            You sign in with an OAuth provider, so this account has no password.
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    )
-  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

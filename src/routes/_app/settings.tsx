@@ -4,6 +4,7 @@ import { DeleteAccount } from '@/components/settings/delete-account'
 import { PasswordForm } from '@/components/settings/password-form'
 import { ProfileForm } from '@/components/settings/profile-form'
 import { SessionsCard } from '@/components/settings/sessions-card'
+import { SetPasswordForm } from '@/components/settings/set-password-form'
 import { getAccountOverview } from '@/server/account.functions'
 import { getAuthProviders } from '@/server/session.functions'
 
@@ -28,7 +29,7 @@ function SettingsPage() {
       </div>
       <div className="grid gap-6">
         <ProfileForm user={session.user} />
-        <PasswordForm hasPassword={overview.hasPassword} />
+        {overview.hasPassword ? <PasswordForm /> : <SetPasswordForm email={session.user.email} />}
         <ConnectedAccounts
           availableProviders={providers}
           linkedAccounts={overview.linkedAccounts}
