@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi, Link, useRouter } from '@tanstack/react-router'
+import { createFileRoute, getRouteApi, Link, useHydrated, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { useTranslations } from 'use-intl'
 import { AuthCard } from '@/components/auth/auth-card'
@@ -31,6 +31,8 @@ function LoginPage() {
   const t = useTranslations('auth')
   const apiError = useApiErrorMessage()
   const validationMessage = useValidationMessage()
+  // Submitting before React hydrates would be a native form post, so wait for it.
+  const hydrated = useHydrated()
   const [errors, setErrors] = useState<FieldErrors<{ email: string; password: string }>>({})
   const [formError, setFormError] = useState<string | null>(() => {
     const key = oauthErrorKey(search.error)
@@ -77,7 +79,7 @@ function LoginPage() {
       }
     >
       <SocialButtons providers={providers} callbackURL={redirectTo} onError={setFormError} />
-      <form onSubmit={onSubmit} noValidate>
+      <form method="post" onSubmit={onSubmit} noValidate>
         <FieldGroup>
           {formError ? (
             <Alert variant="destructive">
@@ -109,7 +111,7 @@ function LoginPage() {
             />
             <FieldError>{validationMessage(errors.password)}</FieldError>
           </Field>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={!hydrated || pending}>
             {pending ? t('signingIn') : t('signIn')}
           </Button>
         </FieldGroup>

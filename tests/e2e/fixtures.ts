@@ -2,7 +2,7 @@ import { test as base, type Page } from '@playwright/test'
 
 /**
  * Wait until React has hydrated the page (`<html data-hydrated>`, set in
- * src/pro/i18n/provider.tsx). Before that, buttons and forms are plain HTML: a click would
+ * src/lib/i18n/provider.tsx). Before that, buttons and forms are plain HTML: a click would
  * submit natively or do nothing, which makes tests flaky on a busy machine.
  */
 export async function waitForHydration(page: Page) {

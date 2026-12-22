@@ -20,5 +20,6 @@ export async function signUp(page: Page, user: ReturnType<typeof uniqueUser>) {
 export async function signOut(page: Page) {
   await page.getByRole('button', { name: 'Open user menu' }).click()
   await page.getByRole('menuitem', { name: 'Sign out' }).click()
-  await expect(page).toHaveURL('/')
+  // The landing page, or /login if you removed it (docs/trimming.md).
+  await expect(page).toHaveURL(/\/(login(\?.*)?)?$/)
 }

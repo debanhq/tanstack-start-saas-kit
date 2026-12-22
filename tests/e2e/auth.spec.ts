@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { signOut, signUp, uniqueUser } from './helpers'
 
 test.describe('authentication', () => {
@@ -9,7 +9,8 @@ test.describe('authentication', () => {
     await expect(page.getByRole('heading', { name: 'Welcome back, E2E' })).toBeVisible()
 
     await signOut(page)
-    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
+    await page.goto('/dashboard')
+    await expect(page).toHaveURL(/\/login/)
 
     await page.goto('/login')
     await page.getByLabel('Email').fill(user.email)
@@ -68,6 +69,22 @@ test.describe('authentication', () => {
     await expect(page.getByText('Enter your name.')).toBeVisible()
     await expect(page.getByText('Enter a valid email address.')).toBeVisible()
     await expect(page.getByText('Password must be at least 8 characters.')).toBeVisible()
+  })
+
+  test('cannot put credentials in the URL before the app has hydrated', async ({ browser }) => {
+    // Without JavaScript the page stays exactly as the server rendered it.
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
+
+    for (const path of ['/login', '/signup']) {
+      await page.goto(path)
+      await expect(page.locator('form')).toHaveAttribute('method', 'post')
+      await expect(page.locator('form button[type="submit"]')).toBeDisabled()
+      await page.getByLabel('Password').fill('not-for-the-url')
+      await page.getByLabel('Password').press('Enter')
+      await expect(page).toHaveURL(path)
+    }
+    await context.close()
   })
 
   test('hides OAuth buttons when no provider is configured', async ({ page }) => {

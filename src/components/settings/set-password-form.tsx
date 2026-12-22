@@ -1,4 +1,4 @@
-import { useRouter } from '@tanstack/react-router'
+import { useHydrated, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
@@ -29,6 +29,8 @@ export function SetPasswordForm({ email }: { email: string }) {
   const t = useTranslations('account.password')
   const validationMessage = useValidationMessage()
   const router = useRouter()
+  // Submitting before React hydrates would be a native form post, so wait for it.
+  const hydrated = useHydrated()
   const [errors, setErrors] = useState<FieldErrors<SetPasswordValues>>({})
   const [pending, setPending] = useState(false)
 
@@ -57,7 +59,7 @@ export function SetPasswordForm({ email }: { email: string }) {
 
   return (
     <Card>
-      <form onSubmit={onSubmit} noValidate>
+      <form method="post" onSubmit={onSubmit} noValidate>
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('setDescription', { email })}</CardDescription>
@@ -81,7 +83,7 @@ export function SetPasswordForm({ email }: { email: string }) {
           </FieldGroup>
         </CardContent>
         <CardFooter className="justify-end border-t">
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={!hydrated || pending}>
             {pending ? t('setting') : t('set')}
           </Button>
         </CardFooter>
