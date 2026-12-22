@@ -8,6 +8,21 @@ A single-tenant B2B SaaS starter: TanStack Start (React 19, Vite 8, Nitro) + Bet
 Drizzle ORM on libSQL/SQLite + shadcn/ui (Tailwind v4). See `docs/stack.md` for versions and
 the official docs each integration follows.
 
+## Fresh clone
+
+Needs Node.js 22.22+ and npm. No Docker, database server or accounts.
+
+```bash
+npm install
+npm run setup                     # creates .env with a secret, migrates local.db
+npx playwright install chromium   # once, for the E2E tests; on Linux add --with-deps
+npm run lint && npm run typecheck && npm test && npm run test:e2e
+```
+
+`npm run dev` does not exit: run it in the background and wait for
+`http://localhost:3000/api/health` to answer `{"status":"ok"}`. It stops if port 3000 is taken
+(see the README for using another port). The E2E tests build the app themselves and use port 3100.
+
 ## Commands
 
 ```bash
@@ -48,6 +63,24 @@ tests/unit  tests/integration  tests/e2e
 drizzle/                SQL migrations (committed)
 ```
 
+## What to edit, what to leave alone
+
+| To change                            | Edit                                                       |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Product name, links, plans           | `src/lib/site.ts`                                          |
+| UI text                              | `src/lib/i18n/messages/en.ts` and `zh.ts`                  |
+| Pages                                | `src/routes/` (signed-in pages go under `_app/`)           |
+| Your own data                        | a new file in `src/db/`, server functions in `src/server/` |
+| Auth behavior                        | `src/lib/auth/create-auth.ts`                              |
+| Removing the landing page or Chinese | follow `docs/trimming.md`                                  |
+
+Do not hand-edit:
+
+- `src/routeTree.gen.ts`: the dev server and build regenerate it.
+- `src/db/auth-schema.ts`: regenerate with `npm run auth:generate`.
+- `drizzle/`: migrations come from `npm run db:generate`; never change an applied one.
+- `.env`: holds secrets and is not committed. Document new variables in `.env.example`.
+
 ## Rules
 
 - **Server-only code lives in `*.server.ts` files.** TanStack Start's import protection
@@ -64,6 +97,9 @@ drizzle/                SQL migrations (committed)
   `npm run auth:generate`.
 - **Better Auth:** keep `tanstackStartCookies()` as the last plugin. Prefer the client SDK
   (`authClient`) for user actions; use `auth.api.*` with `getRequestHeaders()` on the server.
+- **Forms** that submit through `onSubmit`: set `method="post"` and keep the submit button disabled
+  until `useHydrated()` is true. Otherwise a submit before hydration is a native GET that puts the
+  fields, passwords included, in the URL.
 - **Redirect targets** from user input must go through `safeRedirectPath()`.
 - **UI:** compose shadcn/ui components from `@/components/ui`; use Tailwind theme tokens
   (`bg-background`, `text-muted-foreground`…) rather than raw colors, so dark mode works.
@@ -77,4 +113,5 @@ drizzle/                SQL migrations (committed)
   `any`, no non-null assertions.
 - **Tests:** pure logic gets a Vitest unit test; auth or DB behavior gets an integration test
   using `tests/integration/test-auth.ts` (in-memory DB with real migrations); user flows get a
-  Playwright test.
+  Playwright test. E2E specs import `test` and `expect` from `./fixtures`, which waits for
+  hydration after `goto` and `reload`.

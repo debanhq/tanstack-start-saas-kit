@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "dev": "vite dev",
@@ -25,7 +25,7 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "auth:generate": "npx auth@latest generate --config src/lib/auth/auth.server.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y",
+    "auth:generate": "npx auth@latest generate --config src/lib/auth/auth.server.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y && biome check --write src/db/auth-schema.ts",
     "setup": "tsx scripts/setup.ts"
   },
   "dependencies": {

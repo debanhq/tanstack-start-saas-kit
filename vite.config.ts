@@ -7,6 +7,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   server: {
     port: 3000,
+    // Fail loudly when 3000 is taken: on any other port Better Auth rejects sign-in with
+    // "Invalid origin" because BETTER_AUTH_URL no longer matches.
+    strictPort: true,
   },
   resolve: {
     tsconfigPaths: true,

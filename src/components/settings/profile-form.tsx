@@ -1,4 +1,4 @@
-import { useRouter } from '@tanstack/react-router'
+import { useHydrated, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
@@ -24,6 +24,8 @@ export function ProfileForm({ user }: { user: AppUser }) {
   const apiError = useApiErrorMessage()
   const validationMessage = useValidationMessage()
   const router = useRouter()
+  // Submitting before React hydrates would be a native form post, so wait for it.
+  const hydrated = useHydrated()
   const [error, setError] = useState<string | undefined>()
   const [pending, setPending] = useState(false)
 
@@ -51,7 +53,7 @@ export function ProfileForm({ user }: { user: AppUser }) {
 
   return (
     <Card>
-      <form onSubmit={onSubmit} noValidate>
+      <form method="post" onSubmit={onSubmit} noValidate>
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
@@ -82,7 +84,7 @@ export function ProfileForm({ user }: { user: AppUser }) {
           </FieldGroup>
         </CardContent>
         <CardFooter className="justify-end border-t">
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={!hydrated || pending}>
             {pending ? t('saving') : t('save')}
           </Button>
         </CardFooter>

@@ -27,6 +27,9 @@ export function LanguageSwitcher() {
     await router.invalidate()
   }
 
+  // Nothing to switch between once only one locale is left.
+  if (LOCALES.length < 2) return null
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

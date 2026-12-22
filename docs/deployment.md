@@ -22,7 +22,8 @@ needs production dependencies.
 With `NODE_ENV=production`, a missing `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` or `DATABASE_URL`
 is an error: every request (including `/api/health`) fails with a 500, the server log names
 the missing variable, and
-`npm run db:migrate` exits instead of creating a throwaway `local.db`. Run it where the database is reachable: with a `file:` URL on a
+`NODE_ENV=production npm run db:migrate` exits instead of creating a throwaway `local.db` (without
+`NODE_ENV=production` it creates one and reports success). Run it where the database is reachable: with a `file:` URL on a
 volume, that means in the running service (Railway does this at start, see below), not in a
 separate build or pre-deploy container.
 
@@ -82,12 +83,22 @@ deploy logs.
 
 ## Any Node host / VPS
 
+Needs Node.js 22.22+.
+
 ```bash
 npm ci
+cp .env.example .env   # then set BETTER_AUTH_SECRET, BETTER_AUTH_URL and DATABASE_URL
 npm run build
-npm run db:migrate
-NODE_ENV=production PORT=3000 npm start   # reads .env if present
+NODE_ENV=production npm run db:migrate
+NODE_ENV=production PORT=3000 npm start
 ```
+
+Both `db:migrate` and `start` read `.env` if present; variables already set in the environment win.
+On the server, `BETTER_AUTH_URL` is your public URL, and `DATABASE_URL` should point outside the
+directory you redeploy, e.g. `file:/var/lib/my-app/app.db` (the directory must exist).
+
+Check it: `curl http://localhost:3000/api/health` returns `{"status":"ok"}`, or a 503 with
+`"reason":"not_migrated"` if the migrations have not run.
 
 Put it behind a reverse proxy (Caddy, nginx) that terminates TLS.
 

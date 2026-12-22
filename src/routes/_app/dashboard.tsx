@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import {
-  ArrowUpRightIcon,
   CalendarIcon,
   CheckCircle2Icon,
   CircleIcon,
@@ -9,6 +8,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useFormatter, useTranslations } from 'use-intl'
+import { ProUpsell } from '@/components/app/pro-upsell'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -120,19 +120,7 @@ function DashboardPage() {
         </Card>
       </div>
 
-      <Card className="border-dashed">
-        <CardHeader>
-          <CardTitle>{t('proTitle')}</CardTitle>
-          <CardDescription>{t('proDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button variant="outline" asChild>
-            <a href="/#editions">
-              {t('proLink')} <ArrowUpRightIcon />
-            </a>
-          </Button>
-        </CardContent>
-      </Card>
+      <ProUpsell />
     </div>
   )
 }
