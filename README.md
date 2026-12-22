@@ -1,8 +1,16 @@
 # TanStack Start SaaS Kit
 
-A free, open-source (MIT) starter for building B2B SaaS on **TanStack Start**, with
-**Better Auth**, **Drizzle ORM** and **shadcn/ui**. Each integration follows the official
-documentation, and lint, typecheck, unit, integration and E2E tests all run in CI.
+```bash
+git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app && cd my-app && npm install && npm run setup && npm run dev
+```
+
+- **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
+- **Not for:** apps that need organizations, roles or billing out of the box (see [Pro](#free-vs-pro)), or Postgres in the free kit.
+- **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
+- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; not tested on Windows.
+
+A free, open-source (MIT) starter. Each integration follows the official documentation, and lint,
+typecheck, unit, integration and E2E tests all run in CI.
 
 ![Landing page](docs/screenshots/landing.png)
 
@@ -30,7 +38,7 @@ documentation, and lint, typecheck, unit, integration and E2E tests all run in C
 
 ## Quick start
 
-Requirements: Node.js 22.12+ and npm.
+Requirements: Node.js 22.22+, npm and git. No Docker and no database server.
 
 ```bash
 git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app
@@ -40,8 +48,23 @@ npm run setup   # creates .env with a generated secret and migrates local.db
 npm run dev     # http://localhost:3000
 ```
 
-That is the whole setup: there is no Docker and no database server. Sign up at `/signup` to
-reach the dashboard.
+Sign up at `/signup` to reach the dashboard.
+
+The dev server needs port 3000 and stops if it is taken, because sign-in only works on the URL in
+`BETTER_AUTH_URL`. To use another port, set `BETTER_AUTH_URL=http://localhost:3001` in `.env` and run
+`npm run dev -- --port 3001`.
+
+### Run the tests
+
+```bash
+npm run lint && npm run typecheck && npm test
+npx playwright install chromium   # once; on Linux add --with-deps
+npm run test:e2e                  # builds the app and serves it on port 3100
+```
+
+### Don't need the landing page or Chinese?
+
+[docs/trimming.md](docs/trimming.md) lists what to delete and edit for each.
 
 ### Enable GitHub / Google sign-in (optional)
 
@@ -94,7 +117,7 @@ src/
   components/        app, marketing, settings and shadcn/ui components
 tests/               unit, integration (in-memory DB), e2e (Playwright)
 drizzle/             SQL migrations
-docs/                deployment guide, stack & sources, screenshots
+docs/                deployment and trimming guides, stack & sources, screenshots
 ```
 
 Product name, copy and links live in `src/lib/site.ts`.
@@ -221,7 +244,8 @@ guides each piece follows, and the reasons behind the database choice.
 
 ## Contributing
 
-Issues and PRs are welcome. Before you open a PR, please run:
+Issues and PRs are welcome. Before you open a PR, please run (the E2E step needs the browser from
+[Run the tests](#run-the-tests)):
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run test:e2e
