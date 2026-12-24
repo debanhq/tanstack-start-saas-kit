@@ -7,7 +7,7 @@ git clone https://github.com/debanhq/tanstack-start-saas-kit.git my-app && cd my
 - **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
 - **Not for:** apps that need organizations, roles or billing out of the box, or Postgres.
 - **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
-- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; sign-in rate limiting works only behind a proxy that overwrites `x-forwarded-for` with the real client IP (without one, a forged header gets around the limit, and requests without a single client IP share one counter); no response header stops other sites from framing the pages (clickjacking); not tested on Windows.
+- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; behind your own reverse proxy, including Railway's, all visitors share one sign-in limit until you [set `TRUSTED_IP_HEADER`](docs/deployment.md#behind-a-proxy); not tested on Windows.
 
 A free, open-source (MIT) starter. Each integration follows the official documentation, and lint,
 typecheck, unit, integration and E2E tests all run in CI.
@@ -31,6 +31,8 @@ typecheck, unit, integration and E2E tests all run in CI.
   and settings, with [use-intl](https://next-intl.dev/docs/environments/core-library), typed
   message keys, a language switcher, and the language picked from a cookie or `Accept-Language`
 - **Type-safe env** validated with zod. A production server refuses to start with a missing, weak or development secret, a localhost `BETTER_AUTH_URL` or a throwaway database, and says why in the log
+- **Hardened defaults**: no site can frame the pages, and the sign-in rate limit counts by the
+  connection address, not by headers a visitor can forge
 - **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
   against a real in-memory DB) and Playwright E2E, all run by GitHub Actions
 - **Deploy** to Railway, Vercel, Netlify or any Node host; includes a `/api/health` endpoint
@@ -158,6 +160,17 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
 - **Vercel / Netlify**: use [Turso](https://turso.tech) for the database. No code changes are
   needed.
 - **Any Node host**: run `npm run build && npm run db:migrate && npm start`. Production needs real values: a server with a development secret or a localhost URL [refuses to start](docs/deployment.md#development-values-are-refused).
+
+### What to configure for production
+
+- **Behind a reverse proxy** (Railway, nginx, Caddy, Cloudflare in front of your server): set
+  `TRUSTED_IP_HEADER` to the header your proxy puts the client IP in (`x-real-ip` on Railway).
+  By default the sign-in rate limit counts by the connection address and reads no header, so
+  without this all visitors behind the proxy share one limit. Vercel and Netlify need nothing when
+  no other proxy is in front of them.
+  Details: [Behind a proxy](docs/deployment.md#behind-a-proxy).
+- **Framing**: every response says `X-Frame-Options: DENY` and `frame-ancestors 'none'`. If you
+  embed the app somewhere on purpose, [change the headers](docs/deployment.md#framing).
 
 ## Pro edition
 

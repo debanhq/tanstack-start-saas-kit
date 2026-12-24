@@ -1,3 +1,4 @@
+import { isIP } from 'node:net'
 import { z } from 'zod'
 import { developmentDefaultIssues } from './production-defaults'
 
@@ -8,6 +9,25 @@ const optionalString = z.preprocess(
   (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
   z.string().optional(),
 )
+
+/** An IP address, or a CIDR range such as `10.0.0.0/8`. */
+function isAddressOrRange(value: string): boolean {
+  const [address = '', prefix, ...rest] = value.split('/')
+  const family = isIP(address)
+  if (family === 0 || rest.length > 0) return false
+  if (prefix === undefined) return true
+  return /^\d{1,3}$/.test(prefix) && Number(prefix) <= (family === 4 ? 32 : 128)
+}
+
+const addressList = optionalString.transform((value, ctx) => {
+  const entries = (value ?? '').split(',').flatMap((entry) => entry.trim() || [])
+  for (const entry of entries) {
+    if (!isAddressOrRange(entry)) {
+      ctx.addIssue({ code: 'custom', message: `"${entry}" is not an IP address or CIDR range.` })
+    }
+  }
+  return entries
+})
 
 export const serverEnvSchema = z
   .object({
@@ -22,6 +42,16 @@ export const serverEnvSchema = z
       (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
       z.enum(['true', 'false']).optional(),
     ),
+    /** The header your reverse proxy puts the client IP in, e.g. `x-real-ip`. */
+    TRUSTED_IP_HEADER: optionalString.pipe(
+      z
+        .string()
+        .regex(/^[A-Za-z0-9-]+$/, 'TRUSTED_IP_HEADER must be a single header name, e.g. x-real-ip.')
+        .toLowerCase()
+        .optional(),
+    ),
+    /** IPs or CIDR ranges of your proxies, skipped when reading a list such as `x-forwarded-for`. */
+    TRUSTED_PROXIES: addressList,
     /** Lets a production build run on localhost with development values. See docs/deployment.md. */
     ALLOW_LOCALHOST_PRODUCTION: z.preprocess(
       (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),

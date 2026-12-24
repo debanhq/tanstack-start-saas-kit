@@ -4,6 +4,7 @@ import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import type { Database } from '@/db/client'
 import * as schema from '@/db/schema'
 import type { ServerEnv } from '@/lib/env'
+import { ipAddressOptions } from './client-ip'
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './constants'
 import { getSocialProvidersConfig } from './providers'
 import { reauthentication } from './reauth'
@@ -54,6 +55,8 @@ export function createAuth({ db, env }: CreateAuthOptions) {
     advanced: {
       // The Drizzle schema ships relations, so Better Auth can use joins.
       database: { joins: true },
+      // Rate limiting counts by the connection address unless a proxy header is configured.
+      ipAddress: ipAddressOptions(env),
     },
     rateLimit: {
       // In-memory limiter (per server instance). See docs/deployment.md for multi-instance setups.
