@@ -5,7 +5,7 @@
 export const siteConfig = {
   name: 'SaaS Kit',
   links: {
-    github: 'https://github.com/mvoties/tanstack-start-saas-kit',
+    github: 'https://github.com/debanhq/tanstack-start-saas-kit',
     /** Polar checkout pages for the Pro edition. */
     buySolo: 'https://buy.polar.sh/polar_cl_2myVK5VqXlcU0dOKqLR29kfyag0bSgOQj7yaC1b3ElD',
     buyTeam: 'https://buy.polar.sh/polar_cl_WA85qEruO4VQeyunRpxd8saGfWPS2k6pk89lo3U1469',
