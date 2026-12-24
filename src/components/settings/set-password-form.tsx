@@ -2,6 +2,7 @@ import { useHydrated, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
+import { SignInAgain } from '@/components/settings/sign-in-again'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -33,6 +34,7 @@ export function SetPasswordForm({ email }: { email: string }) {
   const hydrated = useHydrated()
   const [errors, setErrors] = useState<FieldErrors<SetPasswordValues>>({})
   const [pending, setPending] = useState(false)
+  const [needsSignIn, setNeedsSignIn] = useState(false)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -45,7 +47,12 @@ export function SetPasswordForm({ email }: { email: string }) {
     setErrors({})
     setPending(true)
     try {
-      await setPassword({ data: result.data })
+      const { ok } = await setPassword({ data: result.data })
+      if (!ok) {
+        setNeedsSignIn(true)
+        setPending(false)
+        return
+      }
     } catch (error) {
       toast.error(error instanceof Error && error.message ? error.message : t('setFailed'))
       setPending(false)
@@ -81,6 +88,7 @@ export function SetPasswordForm({ email }: { email: string }) {
               </Field>
             ))}
           </FieldGroup>
+          {needsSignIn ? <SignInAgain /> : null}
         </CardContent>
         <CardFooter className="justify-end border-t">
           <Button type="submit" disabled={!hydrated || pending}>

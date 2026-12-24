@@ -1,5 +1,6 @@
 import { createClient } from '@libsql/client'
 import { drizzle } from 'drizzle-orm/libsql'
+import { describeDatabase, describeError } from '../../scripts/database-log.mjs'
 import * as schema from './schema'
 
 export type DatabaseOptions = {
@@ -14,12 +15,18 @@ export function createDb({ url, authToken }: DatabaseOptions) {
   // different connections fail with SQLITE_BUSY. libSQL runs file queries synchronously, so
   // one connection serializes them at no cost. The busy timeout covers other processes (a
   // migration, a backup) holding the lock. Remote libSQL (Turso) keeps the default pool.
-  const client = createClient({
-    url,
-    authToken,
-    ...(url.startsWith('file:') ? { concurrency: 1, timeout: 5000 } : {}),
-  })
-  return drizzle(client, { schema })
+  try {
+    const client = createClient({
+      url,
+      authToken,
+      ...(url.startsWith('file:') ? { concurrency: 1, timeout: 5000 } : {}),
+    })
+    return drizzle(client, { schema })
+  } catch (error) {
+    // The driver's message can quote the URL, token included, and the server logs it.
+    const reason = describeError(error instanceof Error ? error.message : error, url, authToken)
+    throw new Error(`Could not open ${describeDatabase(url)}: ${reason}`)
+  }
 }
 
 export type Database = ReturnType<typeof createDb>

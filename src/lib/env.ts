@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { developmentDefaultIssues } from './production-defaults'
 
 /**
  * Treat empty strings (e.g. `GITHUB_CLIENT_ID=` in a copied `.env.example`) as "not set".
@@ -18,6 +19,11 @@ export const serverEnvSchema = z
     BETTER_AUTH_URL: optionalString.pipe(z.url().optional()),
     /** Override Better Auth rate limiting. Defaults to on in production, off elsewhere. */
     AUTH_RATE_LIMIT: z.preprocess(
+      (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+      z.enum(['true', 'false']).optional(),
+    ),
+    /** Lets a production build run on localhost with development values. See docs/deployment.md. */
+    ALLOW_LOCALHOST_PRODUCTION: z.preprocess(
       (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
       z.enum(['true', 'false']).optional(),
     ),
@@ -52,10 +58,23 @@ export const serverEnvSchema = z
           'DATABASE_URL must be set in production (file:/data/app.db on a persistent volume, or libsql://… for Turso).',
       })
     }
+    for (const { path, message } of developmentDefaultIssues(env)) {
+      ctx.addIssue({ code: 'custom', path: [path], message })
+    }
   })
   .transform((env) => ({ ...env, DATABASE_URL: env.DATABASE_URL ?? 'file:local.db' }))
 
 export type ServerEnv = z.output<typeof serverEnvSchema>
+
+/**
+ * The process environment of this server. A built server is a production server whatever
+ * `NODE_ENV` says: `npm start` does not set it, and without it the checks below would be
+ * skipped and Better Auth would sign cookies with its public default secret.
+ */
+export function runtimeEnv(): Record<string, string | undefined> {
+  const built = import.meta.env?.PROD
+  return built ? { ...process.env, NODE_ENV: 'production' } : process.env
+}
 
 /**
  * Parse and validate server environment variables.

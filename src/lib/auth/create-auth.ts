@@ -6,6 +6,7 @@ import * as schema from '@/db/schema'
 import type { ServerEnv } from '@/lib/env'
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './constants'
 import { getSocialProvidersConfig } from './providers'
+import { reauthentication } from './reauth'
 
 type CreateAuthOptions = {
   db: Database
@@ -58,8 +59,9 @@ export function createAuth({ db, env }: CreateAuthOptions) {
       // In-memory limiter (per server instance). See docs/deployment.md for multi-instance setups.
       enabled: env.AUTH_RATE_LIMIT ? env.AUTH_RATE_LIMIT === 'true' : env.NODE_ENV === 'production',
     },
-    // Must stay last: lets Better Auth set cookies through TanStack Start.
-    plugins: [tanstackStartCookies()],
+    // reauthentication() guards account deletion. tanstackStartCookies() must stay last: it
+    // lets Better Auth set cookies through TanStack Start.
+    plugins: [reauthentication(), tanstackStartCookies()],
   })
 }
 

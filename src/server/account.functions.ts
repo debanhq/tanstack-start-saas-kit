@@ -55,7 +55,7 @@ export const getAccountOverview = createServerFn({ method: 'GET' })
 /**
  * Add an email/password sign-in to an account that so far only uses OAuth.
  * Better Auth only exposes `setPassword` on the server; it applies to the session's user
- * and refuses to overwrite an existing password.
+ * and refuses to overwrite an existing password. Needs a recent sign-in (see `reauth.ts`).
  */
 export const setPassword = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
@@ -67,8 +67,11 @@ export const setPassword = createServerFn({ method: 'POST' })
         headers: getRequestHeaders(),
       })
     } catch (error) {
-      if (isAPIError(error)) throw new Error(error.message)
+      if (isAPIError(error)) {
+        if (error.body?.code === 'REAUTH_REQUIRED') return { ok: false as const }
+        throw new Error(error.message)
+      }
       throw error
     }
-    return { ok: true }
+    return { ok: true as const }
   })

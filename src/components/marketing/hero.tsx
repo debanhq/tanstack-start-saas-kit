@@ -32,7 +32,7 @@ export function Hero() {
         </Button>
       </div>
       <p className="mt-6 font-mono text-muted-foreground text-xs">
-        npx degit mvoties/tanstack-start-saas-kit my-app
+        npx degit debanhq/tanstack-start-saas-kit my-app
       </p>
     </section>
   )
