@@ -95,7 +95,6 @@ const zh: Messages = {
       subtitle:
         '免费版是一个完整的单租户应用。Pro 在同一套代码之上补齐 B2B 客户需要的多租户能力。一次付款，永久许可，在持续维护期间获得更新。付款后立即获得私有 Pro 仓库的读取权限。',
       checkoutNote: '结账由 Polar 处理。结账页显示的卖家名是 “Deban”，即 Mvoties 的 Polar 账户。',
-      earlyBird: '早鸟价：前 50 单立减 $50',
       plans: {
         free: {
           name: '免费版',

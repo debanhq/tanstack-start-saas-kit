@@ -13,7 +13,6 @@ import { type PricingPlan, pricingPlans } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 function PlanCard({ plan }: { plan: PricingPlan }) {
-  const t = useTranslations('marketing.editions')
   // Plan copy is read as data: feature lists are objects so every locale is checked key by key.
   const copy = useMessages().marketing.editions.plans[plan.id]
   return (
@@ -23,16 +22,8 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         <CardDescription>{copy.description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1">
-        <div className="flex items-baseline gap-2">
-          <span className="font-semibold text-4xl tracking-tight">{plan.price}</span>
-          {plan.compareAtPrice ? (
-            <span className="text-muted-foreground line-through">{plan.compareAtPrice}</span>
-          ) : null}
-        </div>
+        <div className="font-semibold text-4xl tracking-tight">{plan.price}</div>
         <p className="mt-1 text-muted-foreground text-sm">{copy.cadence}</p>
-        {plan.earlyBird ? (
-          <p className="mt-1 font-medium text-primary text-sm">{t('earlyBird')}</p>
-        ) : null}
         <ul className="mt-6 space-y-2 text-sm">
           {Object.entries(copy.features).map(([key, feature]) => (
             <li key={key} className="flex gap-2">
