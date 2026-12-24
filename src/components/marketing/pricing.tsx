@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { type PricingPlan, pricingPlans } from '@/lib/site'
+import { type PricingPlan, pricingPlans, proPausedNote } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 function PlanCard({ plan }: { plan: PricingPlan }) {
@@ -34,11 +34,15 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         </ul>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" variant={plan.highlighted ? 'default' : 'outline'} asChild>
-          <a href={plan.href} target="_blank" rel="noreferrer">
-            {copy.cta}
-          </a>
-        </Button>
+        {plan.href ? (
+          <Button className="w-full" variant={plan.highlighted ? 'default' : 'outline'} asChild>
+            <a href={plan.href} target="_blank" rel="noreferrer">
+              {copy.cta}
+            </a>
+          </Button>
+        ) : (
+          <p className="w-full text-center font-medium text-sm">{proPausedNote}</p>
+        )}
       </CardFooter>
     </Card>
   )

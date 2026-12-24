@@ -8,15 +8,9 @@ describe('pricing plans', () => {
     expect(pricingPlans.filter((plan) => plan.highlighted)).toHaveLength(1)
   })
 
-  it('links the free plan to GitHub and each Pro plan to its Polar checkout', () => {
+  it('links the free plan to GitHub and sells no Pro plan while paused', () => {
     const links = Object.fromEntries(pricingPlans.map((plan) => [plan.id, plan.href]))
-    expect(links).toEqual({
-      free: siteConfig.links.github,
-      solo: siteConfig.links.buySolo,
-      team: siteConfig.links.buyTeam,
-    })
-    expect(siteConfig.links.buySolo).toMatch(/^https:\/\/buy\.polar\.sh\/polar_cl_/)
-    expect(siteConfig.links.buyTeam).toMatch(/^https:\/\/buy\.polar\.sh\/polar_cl_/)
+    expect(links).toEqual({ free: siteConfig.links.github, solo: undefined, team: undefined })
   })
 
   it('shows the same prices as the README', () => {
