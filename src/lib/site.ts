@@ -25,6 +25,6 @@ export type PricingPlan = {
 
 export const pricingPlans: PricingPlan[] = [
   { id: 'free', price: '$0', href: siteConfig.links.github },
-  { id: 'solo', price: '$29', href: siteConfig.links.buySolo, highlighted: true },
-  { id: 'team', price: '$59', href: siteConfig.links.buyTeam },
+  { id: 'solo', price: '$19', href: siteConfig.links.buySolo, highlighted: true },
+  { id: 'team', price: '$39', href: siteConfig.links.buyTeam },
 ]

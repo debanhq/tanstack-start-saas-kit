@@ -13,7 +13,7 @@ test('landing page shows the editions with Polar checkout links', async ({ page 
     'href',
     /^https:\/\/buy\.polar\.sh\/polar_cl_WA85qE/,
   )
-  await expect(editions.getByText('$29', { exact: true })).toBeVisible()
-  await expect(editions.getByText('$59', { exact: true })).toBeVisible()
+  await expect(editions.getByText('$19', { exact: true })).toBeVisible()
+  await expect(editions.getByText('$39', { exact: true })).toBeVisible()
   await expect(editions.getByText(/“Deban”/)).toBeVisible()
 })

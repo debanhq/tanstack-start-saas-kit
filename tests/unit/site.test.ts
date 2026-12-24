@@ -21,6 +21,6 @@ describe('pricing plans', () => {
 
   it('shows the same prices as the README', () => {
     const prices = Object.fromEntries(pricingPlans.map((plan) => [plan.id, plan.price]))
-    expect(prices).toEqual({ free: '$0', solo: '$29', team: '$59' })
+    expect(prices).toEqual({ free: '$0', solo: '$19', team: '$39' })
   })
 })
