@@ -5,6 +5,11 @@
  * `x-forwarded-for` they like, and a new value would mean a fresh limit. So by default the
  * limiter counts by the address of the connection itself (on Vercel, Netlify and Cloudflare,
  * the address the platform reports) and reads a header only when `TRUSTED_IP_HEADER` names it.
+ *
+ * On Vercel that address is not a socket address: Nitro's Vercel preset takes the first entry
+ * of `x-forwarded-for`. That is safe only because Vercel overwrites the header a visitor sends.
+ * If another proxy sits in front of Vercel, the entry is what Vercel makes of it: see
+ * "Behind a proxy" in docs/deployment.md.
  */
 import type { ServerEnv } from '@/lib/env'
 

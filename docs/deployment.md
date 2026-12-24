@@ -82,14 +82,15 @@ trustworthy as whatever set it, so by default the app reads none and uses the ad
 connection. Behind a reverse proxy that address is the proxy's, so **all visitors share one
 limit** (3 sign-in attempts every 10 seconds) until you name the header your proxy sets:
 
-| Where the app runs                       | What to set                                                       |
-| ---------------------------------------- | ----------------------------------------------------------------- |
-| Vercel, Netlify                          | Nothing: the platform reports the client address                  |
-| Node, reachable directly                 | Nothing                                                           |
-| Railway                                  | `TRUSTED_IP_HEADER=x-real-ip`                                     |
-| nginx or Caddy                           | `TRUSTED_IP_HEADER=x-real-ip`, and make the proxy set it          |
-| Cloudflare in front of your server       | `TRUSTED_IP_HEADER=cf-connecting-ip`                              |
-| Proxies that append to `x-forwarded-for` | `TRUSTED_IP_HEADER=x-forwarded-for` and `TRUSTED_PROXIES=<CIDRs>` |
+| Where the app runs                            | What to set                                                       |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| Vercel, Netlify, with no other proxy in front | Nothing: the platform reports the client address                  |
+| Another proxy in front of Vercel or Netlify   | See [below](#a-proxy-in-front-of-vercel-or-netlify)               |
+| Node, reachable directly                      | Nothing                                                           |
+| Railway                                       | `TRUSTED_IP_HEADER=x-real-ip`                                     |
+| nginx or Caddy                                | `TRUSTED_IP_HEADER=x-real-ip`, and make the proxy set it          |
+| Cloudflare in front of your server            | `TRUSTED_IP_HEADER=cf-connecting-ip`                              |
+| Proxies that append to `x-forwarded-for`      | `TRUSTED_IP_HEADER=x-forwarded-for` and `TRUSTED_PROXIES=<CIDRs>` |
 
 ```nginx
 proxy_set_header X-Real-IP $remote_addr;
@@ -108,6 +109,44 @@ port to the public.
 
 In production the server log warns once if requests seem to arrive through a proxy while
 `TRUSTED_IP_HEADER` is not set. The address stored with each session is the same one.
+
+**Not tested on a live deployment:** what this page says about Railway, Vercel and Netlify follows
+Nitro's deployment presets and each provider's documentation. We have not deployed the kit to
+them and measured it, so run the check below after you deploy.
+
+### A proxy in front of Vercel or Netlify
+
+"Nothing to set" holds only when visitors connect to the platform directly. With Cloudflare or
+another proxy in front, the address the platform reports can be the proxy's, so visitors share
+limits. On Vercel this is because it overwrites `x-forwarded-for` with the address that connected
+to it: see Vercel's guide to
+[reverse proxies and verified proxies](https://vercel.com/kb/guide/how-to-setup-verified-proxy)
+for the setting that fits your plan and proxy. Naming your proxy's header in `TRUSTED_IP_HEADER`
+is safe only if nobody can reach the deployment around the proxy, including at its
+`*.vercel.app` or `*.netlify.app` address.
+
+### Check it after you deploy
+
+Use two different networks, for example your computer on Wi-Fi and a phone on mobile data.
+
+1. On the first, keep one visitor limited. It prints `401` three times, then mostly `429`:
+
+   ```bash
+   URL=https://app.example.com   # your BETTER_AUTH_URL
+   while true; do
+     curl -s -o /dev/null -w '%{http_code}\n' "$URL/api/auth/sign-in/email" -H "origin: $URL" \
+       -H 'content-type: application/json' -d '{"email":"nobody@example.com","password":"wrong-password"}'
+     sleep 1
+   done
+   ```
+
+2. While it runs, open `/login` on the second network and sign in with a wrong password, twice.
+   "Invalid email or password" means each visitor has their own limit. "Too many requests" means
+   they share one: check `TRUSTED_IP_HEADER`.
+
+On Vercel and Netlify the counters live in the memory of each function instance. If the first
+network never gets a `429`, its attempts were spread over several instances, and the check tells
+you nothing either way.
 
 ## Framing
 

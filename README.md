@@ -166,7 +166,8 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
 - **Behind a reverse proxy** (Railway, nginx, Caddy, Cloudflare in front of your server): set
   `TRUSTED_IP_HEADER` to the header your proxy puts the client IP in (`x-real-ip` on Railway).
   By default the sign-in rate limit counts by the connection address and reads no header, so
-  without this all visitors behind the proxy share one limit. Vercel and Netlify need nothing.
+  without this all visitors behind the proxy share one limit. Vercel and Netlify need nothing when
+  no other proxy is in front of them.
   Details: [Behind a proxy](docs/deployment.md#behind-a-proxy).
 - **Framing**: every response says `X-Frame-Options: DENY` and `frame-ancestors 'none'`. If you
   embed the app somewhere on purpose, [change the headers](docs/deployment.md#framing).
