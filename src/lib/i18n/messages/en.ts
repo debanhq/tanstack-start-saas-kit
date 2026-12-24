@@ -117,7 +117,7 @@ const en = {
       },
     },
     footer: {
-      copyright: '© {year} Mvoties. {name} is MIT licensed.',
+      copyright: '© {year} Deban. {name} is MIT licensed.',
     },
   },
   auth: {

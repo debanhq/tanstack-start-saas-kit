@@ -201,4 +201,4 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## License
 
-[MIT](LICENSE) © Mvoties
+[MIT](LICENSE) © Deban

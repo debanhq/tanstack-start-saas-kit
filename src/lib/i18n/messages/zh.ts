@@ -110,7 +110,7 @@ const zh: Messages = {
       },
     },
     footer: {
-      copyright: '© {year} Mvoties。{name} 采用 MIT 许可。',
+      copyright: '© {year} Deban。{name} 采用 MIT 许可。',
     },
   },
   auth: {
