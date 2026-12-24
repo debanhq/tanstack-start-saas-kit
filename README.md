@@ -209,11 +209,12 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 
 ### Pricing
 
-|            | Pro Solo                                                                                         | Pro Team                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Price      | $19                                                                                              | $39                                                                                              |
-| Developers | 1                                                                                                | Up to 10                                                                                         |
-| Buy        | 👉 **[Buy Pro Solo](https://buy.polar.sh/polar_cl_2myVK5VqXlcU0dOKqLR29kfyag0bSgOQj7yaC1b3ElD)** | 👉 **[Buy Pro Team](https://buy.polar.sh/polar_cl_WA85qEruO4VQeyunRpxd8saGfWPS2k6pk89lo3U1469)** |
+|            | Pro Solo | Pro Team |
+| ---------- | -------- | -------- |
+| Price      | $19      | $39      |
+| Developers | 1        | Up to 10 |
+
+**Pro is paused while we fix security issues we found in testing.**
 
 - One-time payment and a perpetual license. You get updates for as long as the kit is
   maintained.

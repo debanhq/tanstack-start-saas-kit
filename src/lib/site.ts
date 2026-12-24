@@ -6,11 +6,11 @@ export const siteConfig = {
   name: 'SaaS Kit',
   links: {
     github: 'https://github.com/debanhq/tanstack-start-saas-kit',
-    /** Polar checkout pages for the Pro edition. */
-    buySolo: 'https://buy.polar.sh/polar_cl_2myVK5VqXlcU0dOKqLR29kfyag0bSgOQj7yaC1b3ElD',
-    buyTeam: 'https://buy.polar.sh/polar_cl_WA85qEruO4VQeyunRpxd8saGfWPS2k6pk89lo3U1469',
   },
 } as const
+
+/** Shown on the Pro plans instead of a buy button while Pro is not on sale. */
+export const proPausedNote = 'Pro is paused while we fix security issues we found in testing'
 
 /**
  * Plans on the landing page. Prices and links live here; names, descriptions and feature
@@ -19,12 +19,13 @@ export const siteConfig = {
 export type PricingPlan = {
   id: 'free' | 'solo' | 'team'
   price: string
-  href: string
+  /** Where the plan's button goes. A plan without one is paused and shows no button. */
+  href?: string
   highlighted?: boolean
 }
 
 export const pricingPlans: PricingPlan[] = [
   { id: 'free', price: '$0', href: siteConfig.links.github },
-  { id: 'solo', price: '$19', href: siteConfig.links.buySolo, highlighted: true },
-  { id: 'team', price: '$39', href: siteConfig.links.buyTeam },
+  { id: 'solo', price: '$19', highlighted: true },
+  { id: 'team', price: '$39' },
 ]
