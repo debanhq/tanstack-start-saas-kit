@@ -16,9 +16,6 @@ export function SiteHeader({ isSignedIn }: { isSignedIn: boolean }) {
             <a href="#features" className="transition-colors hover:text-foreground">
               {t('features')}
             </a>
-            <a href="#editions" className="transition-colors hover:text-foreground">
-              {t('editions')}
-            </a>
             <a href="#faq" className="transition-colors hover:text-foreground">
               {t('faq')}
             </a>

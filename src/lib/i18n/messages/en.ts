@@ -42,7 +42,6 @@ const en = {
   marketing: {
     nav: {
       features: 'Features',
-      editions: 'Editions',
       faq: 'FAQ',
       signIn: 'Sign in',
       getStarted: 'Get started',
@@ -97,62 +96,11 @@ const en = {
         },
       },
     },
-    editions: {
-      title: 'Start free. Upgrade when you go B2B.',
-      subtitle:
-        'The free kit is a complete single-tenant app. Pro adds the multi-tenant plumbing B2B customers expect, on top of this exact codebase. Pay once, keep the license forever, and get updates for as long as the kit is maintained. Read access to the private Pro repository is granted right after checkout.',
-      checkoutNote:
-        'Checkout is handled by Polar. The seller shown at checkout is “Deban”, the Polar account of Mvoties.',
-      plans: {
-        free: {
-          name: 'Free',
-          cadence: 'MIT licensed',
-          description: 'Everything in this repo. Fork it, ship it, keep it.',
-          cta: 'Clone on GitHub',
-          features: {
-            stack: 'TanStack Start + Better Auth + Drizzle',
-            auth: 'Email/password, GitHub and Google sign-in',
-            app: 'Dashboard, profile and account settings',
-            ui: 'shadcn/ui + Tailwind CSS v4',
-            i18n: 'English and Simplified Chinese',
-            tests: 'Vitest, Playwright (basic E2E) and GitHub Actions CI',
-            deploy: 'Deploy to Railway, Vercel, Netlify or any Node host',
-          },
-        },
-        solo: {
-          name: 'Pro Solo',
-          cadence: 'One-time payment, perpetual license, 1 developer',
-          description: 'The multi-tenant B2B features you would otherwise spend months building.',
-          cta: 'Buy Pro Solo',
-          features: {
-            orgs: 'Organizations / workspaces with owner, admin and member roles',
-            invitations: 'Member invitations by email',
-            stripe:
-              'Stripe Billing: per-seat and usage-based, idempotent webhooks, customer portal',
-            polar: 'Optional Polar billing backend',
-            audit: 'Audit log and super-admin console',
-            email: 'React Email templates',
-            databases: 'SQLite or Postgres (Neon); Docker and Cloudflare Workers build configs',
-            e2e: 'Full Playwright E2E suite',
-          },
-        },
-        team: {
-          name: 'Pro Team',
-          cadence: 'One-time payment, perpetual license, up to 10 developers',
-          description: 'The same Pro codebase, licensed for your whole team.',
-          cta: 'Buy Pro Team',
-          features: {
-            everything: 'Everything in Pro Solo',
-            seats: 'Up to 10 developers on your team',
-          },
-        },
-      },
-    },
     faq: {
       title: 'FAQ',
       items: {
         license: {
-          question: 'Is the free version really free for commercial use?',
+          question: 'Is it really free for commercial use?',
           answer:
             'Yes. It is MIT licensed: use it for client work, commercial products or anything else. Attribution is appreciated but not required.',
         },
@@ -165,16 +113,6 @@ const en = {
           question: 'Do I need GitHub or Google OAuth apps to get started?',
           answer:
             'No. Email and password works out of the box. Add OAuth credentials to your .env when you are ready and the buttons appear automatically.',
-        },
-        pro: {
-          question: 'What does Pro add?',
-          answer:
-            'Organizations with owner/admin/member roles, email invitations, Stripe per-seat and usage billing with idempotent webhooks and a customer portal (Polar as an optional backend), an audit log, a super-admin console, React Email templates, Postgres (Neon) next to SQLite, Docker and Cloudflare Workers build configs, and a full E2E suite.',
-        },
-        access: {
-          question: 'How do I get the Pro code after buying?',
-          answer:
-            'Checkout runs on Polar (the seller shown is “Deban”, the Polar account of Mvoties). Right after payment Polar grants your GitHub account read access to the private Pro repository. It is a one-time payment with a perpetual license, and you get updates for as long as the kit is maintained.',
         },
       },
     },
@@ -329,10 +267,6 @@ const en = {
     },
     methodsDescription: 'How you can access this account.',
     manage: 'Manage in settings',
-    proTitle: 'Building for teams?',
-    proDescription:
-      'The Pro edition adds organizations, RBAC, invitations, Stripe per-seat and usage billing, an audit log and an admin console on top of this exact codebase.',
-    proLink: 'See Pro editions',
   },
 }
 

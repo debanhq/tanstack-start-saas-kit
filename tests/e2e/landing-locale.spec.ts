@@ -11,7 +11,8 @@ test('switches the landing page and sign-in to Chinese and remembers the choice'
     '用 TanStack Start 上线你的 B2B SaaS',
   )
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
-  await expect(page.locator('#editions').getByText('Pro 个人版', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '常见问题' })).toBeVisible()
+  await expect(page.getByText(/\bPro\b/)).toHaveCount(0)
 
   await page.getByRole('banner').getByRole('link', { name: '登录' }).click()
   await expect(page.getByText('欢迎回来')).toBeVisible()

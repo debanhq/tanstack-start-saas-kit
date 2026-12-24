@@ -25,7 +25,7 @@ typecheck, unit, integration and E2E tests all run in CI.
 - **Dashboard** with account overview and a getting-started checklist
 - **Settings**: profile, password change, connected accounts, sign out other sessions,
   delete account
-- **Landing page** with features, editions and FAQ
+- **Landing page** with features and FAQ
 - **shadcn/ui + Tailwind CSS v4**, light/dark/system theme with no flash on load
 - **i18n**: English and Simplified Chinese across the landing page, sign-in/sign-up, dashboard
   and settings, with [use-intl](https://next-intl.dev/docs/environments/core-library), typed
@@ -113,7 +113,7 @@ src/
   routes/            file-based routes: landing, /login, /signup, /dashboard, /settings, /api/*
   server/            server functions + authMiddleware
   lib/auth/          Better Auth factory, server instance, browser client, OAuth detection
-  lib/               env validation, form schemas, site/pricing config, theme
+  lib/               env validation, form schemas, site config, theme
   db/                Drizzle client and schema
   components/        app, marketing, settings and shadcn/ui components
 tests/               unit, integration (in-memory DB), e2e (Playwright)
