@@ -1,11 +1,11 @@
 import { useTranslations } from 'use-intl'
 
-const faqIds = ['license', 'database', 'oauth', 'pro', 'access'] as const
+const faqIds = ['license', 'database', 'oauth'] as const
 
 export function Faq() {
   const t = useTranslations('marketing.faq')
   return (
-    <section id="faq" className="scroll-mt-16 border-t bg-muted/30">
+    <section id="faq" className="scroll-mt-16">
       <div className="container mx-auto max-w-3xl px-4 py-20">
         <h2 className="text-center font-semibold text-3xl tracking-tight">{t('title')}</h2>
         <div className="mt-10 divide-y rounded-xl border bg-card">

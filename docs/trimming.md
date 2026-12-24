@@ -17,13 +17,12 @@ Then update `AGENTS.md`, so that coding agents stop expecting the files you remo
 
 `/` will redirect to the dashboard, which sends signed-out visitors to `/login`.
 
-1. Delete the landing page, the Pro card on the dashboard, their tests and the README screenshot
-   tooling:
+1. Delete the landing page, its tests and the README screenshot tooling:
 
    ```bash
    rm -r src/components/marketing scripts/screenshots docs/screenshots
-   rm src/components/app/pro-upsell.tsx playwright.screenshots.config.ts
-   rm tests/e2e/landing*.spec.ts tests/unit/site.test.ts
+   rm playwright.screenshots.config.ts
+   rm tests/e2e/landing*.spec.ts
    ```
 
 2. Replace the whole of `src/routes/index.tsx` with:
@@ -38,14 +37,12 @@ Then update `AGENTS.md`, so that coding agents stop expecting the files you remo
    })
    ```
 
-3. In `src/routes/_app/dashboard.tsx`, delete the `ProUpsell` import and the `<ProUpsell />` line.
-4. In `src/lib/site.ts`, delete `links`, the `PricingPlan` type and `pricingPlans`. Keep
-   `siteConfig.name` and set it to your product's name.
-5. In `src/lib/i18n/messages/en.ts` (and `zh.ts`, if you keep Chinese), delete the whole
-   `marketing` block and the `proTitle`, `proDescription` and `proLink` keys under `overview`.
-   Rewrite `meta.tagline` and `meta.description`: they are your page title and description.
-6. In `package.json`, delete the `screenshots` script.
-7. Replace `README.md` with your own (it links to the deleted screenshots).
+3. In `src/lib/site.ts`, delete `links`. Keep `siteConfig.name` and set it to your product's name.
+4. In `src/lib/i18n/messages/en.ts` (and `zh.ts`, if you keep Chinese), delete the whole
+   `marketing` block. Rewrite `meta.tagline` and `meta.description`: they are your page title and
+   description.
+5. In `package.json`, delete the `screenshots` script.
+6. Replace `README.md` with your own (it links to the deleted screenshots).
 
 The language switcher stays in the signed-in header. The sign-in and sign-up pages have none, so
 signed-out visitors get the language of their browser.

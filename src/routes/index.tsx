@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Faq } from '@/components/marketing/faq'
 import { Features } from '@/components/marketing/features'
 import { Hero } from '@/components/marketing/hero'
-import { Pricing } from '@/components/marketing/pricing'
 import { SiteFooter } from '@/components/marketing/site-footer'
 import { SiteHeader } from '@/components/marketing/site-header'
 import { getSession } from '@/server/session.functions'
@@ -24,7 +23,6 @@ function LandingPage() {
       <main className="flex-1">
         <Hero />
         <Features />
-        <Pricing />
         <Faq />
       </main>
       <SiteFooter />

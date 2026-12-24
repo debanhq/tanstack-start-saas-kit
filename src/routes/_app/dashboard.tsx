@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useFormatter, useTranslations } from 'use-intl'
-import { ProUpsell } from '@/components/app/pro-upsell'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -119,8 +118,6 @@ function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
-      <ProUpsell />
     </div>
   )
 }

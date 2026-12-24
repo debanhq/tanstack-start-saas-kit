@@ -37,7 +37,6 @@ const zh: Messages = {
   marketing: {
     nav: {
       features: '功能',
-      editions: '版本',
       faq: '常见问题',
       signIn: '登录',
       getStarted: '开始使用',
@@ -90,60 +89,11 @@ const zh: Messages = {
         },
       },
     },
-    editions: {
-      title: '免费起步，做 B2B 时再升级。',
-      subtitle:
-        '免费版是一个完整的单租户应用。Pro 在同一套代码之上补齐 B2B 客户需要的多租户能力。一次付款，永久许可，在持续维护期间获得更新。付款后立即获得私有 Pro 仓库的读取权限。',
-      checkoutNote: '结账由 Polar 处理。结账页显示的卖家名是 “Deban”，即 Mvoties 的 Polar 账户。',
-      plans: {
-        free: {
-          name: '免费版',
-          cadence: 'MIT 许可',
-          description: '仓库里的全部内容。随意 fork、上线、长期使用。',
-          cta: '在 GitHub 上克隆',
-          features: {
-            stack: 'TanStack Start + Better Auth + Drizzle',
-            auth: '邮箱密码、GitHub 和 Google 登录',
-            app: '控制台、个人资料和账号设置',
-            ui: 'shadcn/ui + Tailwind CSS v4',
-            i18n: '英文与简体中文',
-            tests: 'Vitest、Playwright（基础 E2E）和 GitHub Actions CI',
-            deploy: '部署到 Railway、Vercel、Netlify 或任意 Node 主机',
-          },
-        },
-        solo: {
-          name: 'Pro 个人版',
-          cadence: '一次性付款，永久许可，1 名开发者',
-          description: '原本要花几个月才能做完的多租户 B2B 功能。',
-          cta: '购买 Pro 个人版',
-          features: {
-            orgs: '组织 / 工作区，含 owner、admin、member 角色',
-            invitations: '通过邮件邀请成员',
-            stripe: 'Stripe Billing：按席位和用量计费，幂等 webhook，客户门户',
-            polar: '可选的 Polar 计费后端',
-            audit: '审计日志和超级管理员后台',
-            email: 'React Email 邮件模板',
-            databases: 'SQLite 或 Postgres（Neon）；Docker 与 Cloudflare Workers 构建配置',
-            e2e: '完整的 Playwright E2E 测试套件',
-          },
-        },
-        team: {
-          name: 'Pro 团队版',
-          cadence: '一次性付款，永久许可，最多 10 名开发者',
-          description: '同一套 Pro 代码，授权给你的整个团队。',
-          cta: '购买 Pro 团队版',
-          features: {
-            everything: '包含 Pro 个人版的全部内容',
-            seats: '团队最多 10 名开发者',
-          },
-        },
-      },
-    },
     faq: {
       title: '常见问题',
       items: {
         license: {
-          question: '免费版真的可以商用吗？',
+          question: '真的可以免费商用吗？',
           answer:
             '可以。它采用 MIT 许可：可用于外包项目、商业产品或任何用途。欢迎注明出处，但不强制。',
         },
@@ -157,20 +107,10 @@ const zh: Messages = {
           answer:
             '不需要。邮箱密码登录开箱即用。准备好后把 OAuth 凭据写进 .env，对应按钮会自动出现。',
         },
-        pro: {
-          question: 'Pro 增加了什么？',
-          answer:
-            '带 owner/admin/member 角色的组织、邮件邀请、Stripe 按席位和用量计费（幂等 webhook 与客户门户，Polar 可作为可选后端）、审计日志、超级管理员后台、React Email 邮件模板、在 SQLite 之外支持 Postgres（Neon）、Docker 与 Cloudflare Workers 构建配置，以及完整的 E2E 测试套件。',
-        },
-        access: {
-          question: '购买后如何获取 Pro 代码？',
-          answer:
-            '结账在 Polar 上完成（显示的卖家名是 “Deban”，即 Mvoties 的 Polar 账户）。付款后 Polar 会立即为你的 GitHub 账号开通私有 Pro 仓库的读取权限。一次性付款、永久许可，在持续维护期间可获得更新。',
-        },
       },
     },
     footer: {
-      copyright: '© {year} Mvoties。{name} 采用 MIT 许可。',
+      copyright: '© {year} Deban。{name} 采用 MIT 许可。',
     },
   },
   auth: {
@@ -313,10 +253,6 @@ const zh: Messages = {
     },
     methodsDescription: '你可以用这些方式登录此账号。',
     manage: '在设置中管理',
-    proTitle: '要为团队构建？',
-    proDescription:
-      'Pro 版在同一套代码之上增加了组织、RBAC、成员邀请、Stripe 按席位和用量计费、审计日志和管理后台。',
-    proLink: '查看 Pro 版本',
   },
 }
 
