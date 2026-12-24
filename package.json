@@ -1,6 +1,6 @@
 {
   "name": "tanstack-start-saas-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Free, open-source B2B SaaS starter built on TanStack Start, Better Auth, Drizzle and shadcn/ui.",
   "license": "MIT",
