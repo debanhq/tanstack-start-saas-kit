@@ -13,19 +13,65 @@ Every deployment needs:
 | `BETTER_AUTH_SECRET`    | Required in production, 32+ chars. `openssl rand -base64 32`                                                      |
 | `BETTER_AUTH_URL`       | Required in production. Public URL, e.g. `https://app.example.com`                                                |
 | `DATABASE_URL`          | Required in production. `file:/data/app.db` (persistent disk) or `libsql://…` (Turso)                             |
-| `DATABASE_AUTH_TOKEN`   | Turso only                                                                                                        |
+| `DATABASE_AUTH_TOKEN`   | Turso only. Keep the token here, not in the URL                                                                   |
 | `GITHUB_*` / `GOOGLE_*` | Optional. Add the production callback URL to each OAuth app: `https://<your-domain>/api/auth/callback/<provider>` |
 
 Run migrations before each release with `npm run db:migrate`. It is a plain Node script that only
 needs production dependencies.
 
-With `NODE_ENV=production`, a missing `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` or `DATABASE_URL`
-is an error: every request (including `/api/health`) fails with a 500, the server log names
-the missing variable, and
-`NODE_ENV=production npm run db:migrate` exits instead of creating a throwaway `local.db` (without
-`NODE_ENV=production` it creates one and reports success). Run it where the database is reachable: with a `file:` URL on a
-volume, that means in the running service (Railway does this at start, see below), not in a
-separate build or pre-deploy container.
+`NODE_ENV=production npm run db:migrate` exits instead of creating a throwaway `local.db` when
+`DATABASE_URL` is missing (without `NODE_ENV=production` it creates one and reports success). Run
+it where the database is reachable: with a `file:` URL on a volume, that means in the running
+service (Railway does this at start, see below), not in a separate build or pre-deploy container.
+
+## Development values are refused
+
+> **Never take your development `.env` to a server.** Its secret is on your machine, maybe in
+> backups, chats or a repository. Anyone who has it can sign cookies and tokens your app trusts.
+
+A built server is treated as production even if `NODE_ENV` is not set. It refuses to start, and
+says why in the log, when:
+
+- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` or `DATABASE_URL` is missing, or the secret is shorter
+  than 32 characters;
+- the secret is a development one (`dev-only-…` from `npm run setup`, the values used by the
+  tests and CI, Better Auth's default, or an obvious placeholder);
+- `BETTER_AUTH_URL` points at localhost;
+- `DATABASE_URL` is `file:local.db`.
+
+On serverless hosts (Vercel, Netlify) there is no long-running server to stop: every request
+fails, with the same message in the function log.
+
+To run a production build on your own machine, set `ALLOW_LOCALHOST_PRODUCTION=true` with a
+localhost `BETTER_AUTH_URL`. The flag does nothing for any other URL.
+
+### Already deployed? Check and rotate
+
+A secret created by `npm run setup` in an earlier version has no `dev-only-` prefix, so the server
+cannot recognize it. Compare the two yourself, without printing either:
+
+```bash
+# On your development machine
+grep '^BETTER_AUTH_SECRET=' .env | cut -d= -f2- | tr -d '"\n' | shasum -a 256
+# In the production environment (e.g. `railway ssh`, or your server's shell)
+printf %s "$BETTER_AUTH_SECRET" | shasum -a 256
+```
+
+If the two lines match, or you are not sure where the production secret has been, replace it:
+
+```bash
+openssl rand -base64 32   # set the output as BETTER_AUTH_SECRET on the host, then redeploy
+```
+
+Everyone is signed out and has to sign in again. Accounts and passwords are not affected.
+
+If your database URL carried its token (`libsql://…?authToken=…`), earlier versions could write it
+to the deploy logs. Create a new Turso token and keep it in `DATABASE_AUTH_TOKEN`:
+
+```bash
+turso db tokens invalidate <database>   # revokes every token of the database's group
+turso db tokens create <database>       # set as DATABASE_AUTH_TOKEN, then redeploy
+```
 
 ## Which database?
 
@@ -104,7 +150,8 @@ Put it behind a reverse proxy (Caddy, nginx) that terminates TLS.
 
 ## Production checklist
 
-- [ ] `BETTER_AUTH_SECRET` is unique per environment and not committed.
+- [ ] `BETTER_AUTH_SECRET` is unique per environment, not committed, and not the one from your
+      development machine.
 - [ ] `BETTER_AUTH_URL` matches the public URL exactly (scheme + host).
 - [ ] OAuth apps have the production callback URLs.
 - [ ] Database is persistent (volume or Turso) and backed up.

@@ -7,6 +7,7 @@
 import { execSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { DEV_SECRET_PREFIX } from '../src/lib/production-defaults'
 
 const ENV_FILE = '.env'
 
@@ -14,7 +15,8 @@ if (existsSync(ENV_FILE)) {
   console.info(`• ${ENV_FILE} already exists, leaving it untouched.`)
 } else {
   copyFileSync('.env.example', ENV_FILE)
-  const secret = randomBytes(32).toString('base64')
+  // The prefix marks it as a development secret: a production server refuses to start on it.
+  const secret = `${DEV_SECRET_PREFIX}${randomBytes(32).toString('base64url')}`
   const contents = readFileSync(ENV_FILE, 'utf8').replace(
     /^BETTER_AUTH_SECRET=.*$/m,
     `BETTER_AUTH_SECRET=${secret}`,
