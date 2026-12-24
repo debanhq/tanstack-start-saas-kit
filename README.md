@@ -235,11 +235,11 @@ is typed against it, so a missing key fails `npm run typecheck`. Components call
 
 Step-by-step guides built on this kit:
 
-- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://debanian.github.io/tutorials/tanstack-start-better-auth-protected-routes/)
-- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://debanian.github.io/tutorials/tanstack-start-better-auth-middleware/)
-- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://debanian.github.io/tutorials/better-auth-tanstack-start-cookies/)
-- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://debanian.github.io/tutorials/better-auth-account-settings-tanstack-start/)
-- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://debanian.github.io/tutorials/tanstack-start-better-auth-drizzle-railway/)
+- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://deban.app/tutorials/tanstack-start-better-auth-protected-routes/)
+- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://deban.app/tutorials/tanstack-start-better-auth-middleware/)
+- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://deban.app/tutorials/better-auth-tanstack-start-cookies/)
+- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://deban.app/tutorials/better-auth-account-settings-tanstack-start/)
+- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://deban.app/tutorials/tanstack-start-better-auth-drizzle-railway/)
 
 ## Tech stack & versions
 
