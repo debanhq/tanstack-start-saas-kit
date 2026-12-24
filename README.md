@@ -7,7 +7,7 @@ git clone https://github.com/debanhq/tanstack-start-saas-kit.git my-app && cd my
 - **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
 - **Not for:** apps that need organizations, roles or billing out of the box (see [Pro](#free-vs-pro)), or Postgres in the free kit.
 - **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
-- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; not tested on Windows.
+- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; sign-in rate limiting works only behind a proxy that overwrites `x-forwarded-for` with the real client IP (without one, a forged header gets around the limit, and requests without a single client IP share one counter); no response header stops other sites from framing the pages (clickjacking); not tested on Windows.
 
 A free, open-source (MIT) starter. Each integration follows the official documentation, and lint,
 typecheck, unit, integration and E2E tests all run in CI.
@@ -235,11 +235,11 @@ is typed against it, so a missing key fails `npm run typecheck`. Components call
 
 Step-by-step guides built on this kit:
 
-- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://debanian.github.io/tutorials/tanstack-start-better-auth-protected-routes/)
-- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://debanian.github.io/tutorials/tanstack-start-better-auth-middleware/)
-- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://debanian.github.io/tutorials/better-auth-tanstack-start-cookies/)
-- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://debanian.github.io/tutorials/better-auth-account-settings-tanstack-start/)
-- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://debanian.github.io/tutorials/tanstack-start-better-auth-drizzle-railway/)
+- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://deban.app/tutorials/tanstack-start-better-auth-protected-routes/)
+- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://deban.app/tutorials/tanstack-start-better-auth-middleware/)
+- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://deban.app/tutorials/better-auth-tanstack-start-cookies/)
+- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://deban.app/tutorials/better-auth-account-settings-tanstack-start/)
+- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://deban.app/tutorials/tanstack-start-better-auth-drizzle-railway/)
 
 ## Tech stack & versions
 
