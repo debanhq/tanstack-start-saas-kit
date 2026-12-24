@@ -7,7 +7,7 @@ git clone https://github.com/debanhq/tanstack-start-saas-kit.git my-app && cd my
 - **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
 - **Not for:** apps that need organizations, roles or billing out of the box (see [Pro](#free-vs-pro)), or Postgres in the free kit.
 - **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
-- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; not tested on Windows.
+- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; sign-in rate limiting works only behind a proxy that overwrites `x-forwarded-for` with the real client IP (without one, a forged header gets around the limit, and requests without a single client IP share one counter); no response header stops other sites from framing the pages (clickjacking); not tested on Windows.
 
 A free, open-source (MIT) starter. Each integration follows the official documentation, and lint,
 typecheck, unit, integration and E2E tests all run in CI.
