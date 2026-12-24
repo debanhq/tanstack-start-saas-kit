@@ -91,6 +91,11 @@ Do not hand-edit:
   `context.session.user.id`. `beforeLoad` guards are UX only.
 - **Env vars** go through `src/lib/env.ts` (zod). Add new ones to the schema, `.env.example`
   and `docs/deployment.md`. Never read `process.env` elsewhere in `src/`.
+- **Development values never reach production.** A new secret or development default gets a check
+  in `src/lib/production-defaults.ts`. A built server is always production; running one locally
+  needs `ALLOW_LOCALHOST_PRODUCTION=true`.
+- **Sensitive account changes** need the password or a recent sign-in (`src/lib/auth/reauth.ts`).
+- **Never log a database URL** (it can carry a token): use `scripts/database-log.mjs`.
 - **Schema changes:** edit/add a file in `src/db/`, re-export it from `src/db/schema.ts`, run
   `npm run db:generate`, and commit the generated migration. Never edit applied migrations.
   Don't hand-edit `src/db/auth-schema.ts`: change the Better Auth config and run

@@ -28,6 +28,8 @@ export default defineConfig({
       PORT: String(PORT),
       BETTER_AUTH_URL: BASE_URL,
       BETTER_AUTH_SECRET: 'e2e-only-secret-e2e-only-secret-e2e-only',
+      // A production build on localhost: without this it refuses the development values.
+      ALLOW_LOCALHOST_PRODUCTION: 'true',
       // Every test signs up from 127.0.0.1; the limiter would (correctly) block them.
       AUTH_RATE_LIMIT: 'false',
       // OAuth stays unconfigured so the tests also cover the hidden-buttons path.

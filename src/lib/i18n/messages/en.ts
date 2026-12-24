@@ -225,6 +225,8 @@ const en = {
     SESSION_EXPIRED: 'Your session has expired. Sign in again and retry.',
     FAILED_TO_UNLINK_LAST_ACCOUNT: 'You cannot remove your last sign-in method.',
     PASSWORD_ALREADY_SET: 'This account already has a password.',
+    PASSWORD_REQUIRED: 'Enter your password to delete your account.',
+    REAUTH_REQUIRED: 'For your security, sign in again to continue.',
   },
   /** Form validation messages. Keys are returned by the schemas in `src/lib/validation.ts`. */
   validation: {
@@ -253,6 +255,10 @@ const en = {
       saving: 'Saving…',
       saved: 'Profile updated.',
       failed: 'Could not update your profile.',
+    },
+    reauth: {
+      message: 'For your security, sign in again to continue.',
+      button: 'Sign in again',
     },
     password: {
       title: 'Password',

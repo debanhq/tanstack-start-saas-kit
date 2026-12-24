@@ -2,6 +2,7 @@ import { useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
+import { SignInAgain } from '@/components/settings/sign-in-again'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -28,6 +29,7 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
   const router = useRouter()
   const [confirmation, setConfirmation] = useState('')
   const [pending, setPending] = useState(false)
+  const [needsSignIn, setNeedsSignIn] = useState(false)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -38,6 +40,11 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
     )
     if (error) {
       setPending(false)
+      // Shown in the dialog: a toast action cannot be clicked while a modal is open.
+      if (error.code === 'REAUTH_REQUIRED') {
+        setNeedsSignIn(true)
+        return
+      }
       toast.error(apiError(error, t('failed')))
       return
     }
@@ -53,7 +60,12 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <Dialog onOpenChange={() => setConfirmation('')}>
+        <Dialog
+          onOpenChange={() => {
+            setConfirmation('')
+            setNeedsSignIn(false)
+          }}
+        >
           <DialogTrigger asChild>
             <Button variant="destructive">{t('button')}</Button>
           </DialogTrigger>
@@ -91,6 +103,7 @@ export function DeleteAccount({ hasPassword }: { hasPassword: boolean }) {
                   <FieldDescription>{t('confirmHint')}</FieldDescription>
                 </Field>
               </FieldGroup>
+              {needsSignIn ? <SignInAgain /> : null}
               <DialogFooter>
                 <DialogClose asChild>
                   <Button type="button" variant="outline">

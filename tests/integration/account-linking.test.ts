@@ -1,44 +1,10 @@
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { account, user } from '@/db/schema'
+import { stubGoogleTokenEndpoint } from './google-stub'
 import { BASE_URL, cookieFrom, createTestAuth } from './test-auth'
 
 const VICTIM_EMAIL = 'victim@example.com'
-
-/** An unsigned ID token: Better Auth decodes the one it receives from Google's token endpoint. */
-function fakeIdToken(claims: Record<string, unknown>) {
-  const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
-  return `${encode({ alg: 'none', typ: 'JWT' })}.${encode(claims)}.`
-}
-
-/**
- * Stub Google's token endpoint so the OAuth callback receives an ID token for
- * `victim@example.com` with a verified email, as a real Google sign-in would.
- */
-function stubGoogleTokenEndpoint() {
-  const realFetch = globalThis.fetch
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
-    const url = input instanceof Request ? input.url : String(input)
-    if (url.startsWith('https://oauth2.googleapis.com/token')) {
-      return Response.json({
-        access_token: 'google-access-token',
-        token_type: 'Bearer',
-        expires_in: 3600,
-        id_token: fakeIdToken({
-          iss: 'https://accounts.google.com',
-          aud: 'google-client-id',
-          sub: 'google-user-1',
-          email: VICTIM_EMAIL,
-          email_verified: true,
-          name: 'Real Owner',
-          iat: Math.floor(Date.now() / 1000),
-          exp: Math.floor(Date.now() / 1000) + 3600,
-        }),
-      })
-    }
-    return realFetch(input, init)
-  })
-}
 
 describe('social account linking', () => {
   let ctx: Awaited<ReturnType<typeof createTestAuth>>
@@ -48,7 +14,7 @@ describe('social account linking', () => {
       GOOGLE_CLIENT_ID: 'google-client-id',
       GOOGLE_CLIENT_SECRET: 'google-client-secret',
     })
-    stubGoogleTokenEndpoint()
+    stubGoogleTokenEndpoint(VICTIM_EMAIL)
   })
 
   afterEach(() => {

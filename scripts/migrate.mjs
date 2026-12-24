@@ -9,6 +9,7 @@
 import { createClient } from '@libsql/client'
 import { drizzle } from 'drizzle-orm/libsql'
 import { migrate } from 'drizzle-orm/libsql/migrator'
+import { describeDatabase, describeError } from './database-log.mjs'
 
 const configuredUrl = process.env.DATABASE_URL?.trim()
 if (!configuredUrl && process.env.NODE_ENV === 'production') {
@@ -18,14 +19,14 @@ if (!configuredUrl && process.env.NODE_ENV === 'production') {
 const url = configuredUrl || 'file:local.db'
 const authToken = process.env.DATABASE_AUTH_TOKEN || undefined
 
-const client = createClient({ url, authToken })
-
+let client
 try {
+  client = createClient({ url, authToken })
   await migrate(drizzle(client), { migrationsFolder: 'drizzle' })
-  console.info(`✔ Migrations applied to ${url.replace(/\/\/[^@]*@/, '//***@')}`)
+  console.info(`✔ Migrations applied to ${describeDatabase(url)}`)
 } catch (error) {
-  console.error('✖ Migration failed:', error)
+  console.error('✖ Migration failed:', describeError(error, url, authToken))
   process.exitCode = 1
 } finally {
-  client.close()
+  client?.close()
 }

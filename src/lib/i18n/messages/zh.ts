@@ -214,6 +214,8 @@ const zh: Messages = {
     SESSION_EXPIRED: '会话已过期，请重新登录后再试。',
     FAILED_TO_UNLINK_LAST_ACCOUNT: '不能移除最后一种登录方式。',
     PASSWORD_ALREADY_SET: '该账号已经设置过密码。',
+    PASSWORD_REQUIRED: '删除账号需要输入密码。',
+    REAUTH_REQUIRED: '为了账号安全，请重新登录后再继续。',
   },
   validation: {
     emailInvalid: '请输入有效的邮箱地址。',
@@ -241,6 +243,10 @@ const zh: Messages = {
       saving: '正在保存…',
       saved: '个人资料已更新。',
       failed: '无法更新个人资料。',
+    },
+    reauth: {
+      message: '为了账号安全，请重新登录后再继续。',
+      button: '重新登录',
     },
     password: {
       title: '密码',

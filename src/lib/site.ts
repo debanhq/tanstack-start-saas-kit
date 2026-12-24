@@ -5,7 +5,7 @@
 export const siteConfig = {
   name: 'SaaS Kit',
   links: {
-    github: 'https://github.com/mvoties/tanstack-start-saas-kit',
+    github: 'https://github.com/debanhq/tanstack-start-saas-kit',
   },
 } as const
 

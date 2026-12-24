@@ -1,13 +1,13 @@
 # TanStack Start SaaS Kit
 
 ```bash
-git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app && cd my-app && npm install && npm run setup && npm run dev
+git clone https://github.com/debanhq/tanstack-start-saas-kit.git my-app && cd my-app && npm install && npm run setup && npm run dev
 ```
 
 - **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
 - **Not for:** apps that need organizations, roles or billing out of the box, or Postgres.
 - **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
-- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; not tested on Windows.
+- **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; sign-in rate limiting works only behind a proxy that overwrites `x-forwarded-for` with the real client IP (without one, a forged header gets around the limit, and requests without a single client IP share one counter); no response header stops other sites from framing the pages (clickjacking); not tested on Windows.
 
 A free, open-source (MIT) starter. Each integration follows the official documentation, and lint,
 typecheck, unit, integration and E2E tests all run in CI.
@@ -30,7 +30,7 @@ typecheck, unit, integration and E2E tests all run in CI.
 - **i18n**: English and Simplified Chinese across the landing page, sign-in/sign-up, dashboard
   and settings, with [use-intl](https://next-intl.dev/docs/environments/core-library), typed
   message keys, a language switcher, and the language picked from a cookie or `Accept-Language`
-- **Type-safe env** validated with zod. In production, a missing or weak secret, a missing `BETTER_AUTH_URL` or a missing `DATABASE_URL` fails every request, with a clear error in the server log, instead of running insecurely or on a throwaway database
+- **Type-safe env** validated with zod. A production server refuses to start with a missing, weak or development secret, a localhost `BETTER_AUTH_URL` or a throwaway database, and says why in the log
 - **Quality gates**: TypeScript strict, Biome, Vitest (unit tests, plus integration tests
   against a real in-memory DB) and Playwright E2E, all run by GitHub Actions
 - **Deploy** to Railway, Vercel, Netlify or any Node host; includes a `/api/health` endpoint
@@ -41,7 +41,7 @@ typecheck, unit, integration and E2E tests all run in CI.
 Requirements: Node.js 22.22+, npm and git. No Docker and no database server.
 
 ```bash
-git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app
+git clone https://github.com/debanhq/tanstack-start-saas-kit.git my-app
 cd my-app
 npm install
 npm run setup   # creates .env with a generated secret and migrates local.db
@@ -103,6 +103,9 @@ To regenerate them, run `npm run screenshots`.
 | `npm run db:studio`                 | Browse the database with Drizzle Studio                      |
 | `npm run auth:generate`             | Regenerate the Better Auth schema after changing auth config |
 
+To run the production build with your development `.env`:
+`ALLOW_LOCALHOST_PRODUCTION=true npm start`.
+
 ## Project structure
 
 ```
@@ -154,7 +157,7 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
   variables, and deploy.
 - **Vercel / Netlify**: use [Turso](https://turso.tech) for the database. No code changes are
   needed.
-- **Any Node host**: run `npm run build && npm run db:migrate && npm start`.
+- **Any Node host**: run `npm run build && npm run db:migrate && npm start`. Production needs real values: a server with a development secret or a localhost URL [refuses to start](docs/deployment.md#development-values-are-refused).
 
 ## Pro edition
 
@@ -172,11 +175,11 @@ is typed against it, so a missing key fails `npm run typecheck`. Components call
 
 Step-by-step guides built on this kit:
 
-- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://debanian.github.io/tutorials/tanstack-start-better-auth-protected-routes/)
-- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://debanian.github.io/tutorials/tanstack-start-better-auth-middleware/)
-- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://debanian.github.io/tutorials/better-auth-tanstack-start-cookies/)
-- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://debanian.github.io/tutorials/better-auth-account-settings-tanstack-start/)
-- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://debanian.github.io/tutorials/tanstack-start-better-auth-drizzle-railway/)
+- [TanStack Start + Better Auth Protected Routes with a Pathless Layout Route](https://deban.app/tutorials/tanstack-start-better-auth-protected-routes/)
+- [TanStack Start + Better Auth Middleware: Securing Server Functions](https://deban.app/tutorials/tanstack-start-better-auth-middleware/)
+- [Better Auth in TanStack Start: Cookies, SSR Sessions and the tanstackStartCookies Plugin](https://deban.app/tutorials/better-auth-tanstack-start-cookies/)
+- [Better Auth Account Settings in TanStack Start: Sessions, Account Linking and Delete Account](https://deban.app/tutorials/better-auth-account-settings-tanstack-start/)
+- [TanStack Start + Better Auth + Drizzle: From Clone to Production on Railway](https://deban.app/tutorials/tanstack-start-better-auth-drizzle-railway/)
 
 ## Tech stack & versions
 

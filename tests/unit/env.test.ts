@@ -22,14 +22,14 @@ describe('parseServerEnv', () => {
 
   const production = {
     NODE_ENV: 'production',
-    BETTER_AUTH_SECRET: 'x'.repeat(32),
+    BETTER_AUTH_SECRET: 'Yc0mB1v9tq2mE8o4rKxWnZs6LhPdGfJa',
     BETTER_AUTH_URL: 'https://app.example.com',
     DATABASE_URL: 'file:/data/app.db',
   }
 
   it('accepts a complete production configuration', () => {
     const env = parseServerEnv(production)
-    expect(env.BETTER_AUTH_SECRET).toHaveLength(32)
+    expect(env.BETTER_AUTH_SECRET).toBe(production.BETTER_AUTH_SECRET)
     expect(env.DATABASE_URL).toBe('file:/data/app.db')
   })
 
