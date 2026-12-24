@@ -95,6 +95,8 @@ Do not hand-edit:
   in `src/lib/production-defaults.ts`. A built server is always production; running one locally
   needs `ALLOW_LOCALHOST_PRODUCTION=true`.
 - **Sensitive account changes** need the password or a recent sign-in (`src/lib/auth/reauth.ts`).
+- **Client IP** comes from `src/lib/auth/client-ip.ts`: never read `x-forwarded-for` yourself,
+  a visitor can set it.
 - **Never log a database URL** (it can carry a token): use `scripts/database-log.mjs`.
 - **Schema changes:** edit/add a file in `src/db/`, re-export it from `src/db/schema.ts`, run
   `npm run db:generate`, and commit the generated migration. Never edit applied migrations.
