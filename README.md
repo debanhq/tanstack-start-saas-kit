@@ -5,7 +5,7 @@ git clone https://github.com/mvoties/tanstack-start-saas-kit.git my-app && cd my
 ```
 
 - **For:** developers starting a single-tenant SaaS or side project on TanStack Start, Better Auth, Drizzle and shadcn/ui. Needs Node.js 22.22+, npm, git.
-- **Not for:** apps that need organizations, roles or billing out of the box (see [Pro](#free-vs-pro)), or Postgres in the free kit.
+- **Not for:** apps that need organizations, roles or billing out of the box, or Postgres.
 - **Already built, compared with starting from scratch:** email/password + GitHub/Google sign-in, protected dashboard, account settings, database migrations, env validation, landing page, English/Chinese, tests, CI.
 - **Known limits:** sends no email (so no password reset or email verification); SQLite/libSQL only; rate limits are per server instance; not tested on Windows.
 
@@ -86,8 +86,6 @@ npm run test:e2e                  # builds the app and serves it on port 3100
 | **Settings**                               | **Dark mode**                                                  |
 | ![Settings](docs/screenshots/settings.png) | ![Dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
 
-![Editions section](docs/screenshots/editions.png)
-
 To regenerate them, run `npm run screenshots`.
 
 ## Scripts
@@ -158,67 +156,9 @@ Vercel and any Node host. [docs/deployment.md](docs/deployment.md) has step-by-s
   needed.
 - **Any Node host**: run `npm run build && npm run db:migrate && npm start`.
 
-## Free vs Pro
+## Pro edition
 
-The free kit is a complete single-tenant app. **Pro** is the commercial edition, built on this
-exact codebase, and adds the multi-tenant features B2B customers expect. It is available now.
-
-### What Pro adds
-
-- **Organizations / workspaces** (multi-tenant) with an organization switcher and onboarding
-- **RBAC** with owner, admin and member roles, checked on the server
-- **Member invitations by email**: accept, decline, expiry, resend and cancel
-- **Stripe Billing**: per-seat and usage-based plans, signature-verified idempotent webhooks
-  and the Stripe customer portal
-- **Polar** as an optional billing backend behind the same billing interface
-- **Audit log** of organization, member, invitation and admin events
-- **Super-admin console**
-- **Email templates** built with React Email (invitation, email verification, welcome)
-- **English and Simplified Chinese** for every Pro screen, on the free kit's i18n setup
-- **SQLite / libSQL and Postgres (Neon)**
-- **Docker** images for SQLite and Postgres, plus a **Cloudflare Workers** build and deploy
-  configuration
-- **Full Playwright E2E suite** (sign-up, organizations, invitations, roles, billing against a
-  mocked Stripe API), run against SQLite and Postgres in CI
-
-|                                                     |       Free (this repo)        |               Pro                |
-| --------------------------------------------------- | :---------------------------: | :------------------------------: |
-| TanStack Start + Better Auth + Drizzle + shadcn/ui  |              ✅               |                ✅                |
-| Email/password + GitHub/Google OAuth                |              ✅               |                ✅                |
-| Dashboard, profile & account settings               |              ✅               |                ✅                |
-| Landing page with features, editions and FAQ        |              ✅               |                ✅                |
-| TypeScript strict, Biome, Vitest, GitHub Actions CI |              ✅               |                ✅                |
-| E2E tests (Playwright)                              | Basic: sign-up / sign-in flow |          Full E2E suite          |
-| Deploy to Railway / Vercel / Netlify / Node         |              ✅               |                ✅                |
-| Organizations / workspaces (multi-tenant)           |               —               |                ✅                |
-| RBAC: owner / admin / member                        |               —               |                ✅                |
-| Member invitations by email                         |               —               |                ✅                |
-| Stripe Billing: per-seat and usage-based            |               —               |                ✅                |
-| Idempotent Stripe webhooks + customer portal        |               —               |                ✅                |
-| Polar as an optional billing backend                |               —               |                ✅                |
-| Audit log                                           |               —               |                ✅                |
-| Super-admin console                                 |               —               |                ✅                |
-| Email templates (React Email)                       |               —               |                ✅                |
-| i18n: English + Simplified Chinese                  |              ✅               |                ✅                |
-| Databases                                           |        SQLite / libSQL        | SQLite / libSQL, Postgres (Neon) |
-| Docker deployment                                   |               —               |                ✅                |
-| Cloudflare Workers                                  |               —               |      Build + deploy config       |
-
-### Pricing
-
-|            | Pro Solo | Pro Team |
-| ---------- | -------- | -------- |
-| Price      | $19      | $39      |
-| Developers | 1        | Up to 10 |
-
-**Pro is paused while we fix security issues we found in testing.**
-
-- One-time payment and a perpetual license. You get updates for as long as the kit is
-  maintained.
-- Right after purchase, your GitHub account automatically gets read access to the private Pro
-  repository.
-- Checkout runs on Polar. The seller name shown on the checkout page is **"Deban"**: that is
-  the Polar account of Mvoties.
+The Pro edition is no longer on sale. The free, MIT-licensed edition is maintained.
 
 ## Translations
 
