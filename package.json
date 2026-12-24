@@ -4,6 +4,11 @@
   "private": true,
   "description": "Free, open-source B2B SaaS starter built on TanStack Start, Better Auth, Drizzle and shadcn/ui.",
   "license": "MIT",
+  "author": "Deban",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/debanhq/tanstack-start-saas-kit.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.22.0"
