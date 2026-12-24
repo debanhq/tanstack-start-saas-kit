@@ -19,16 +19,8 @@ describe('pricing plans', () => {
     expect(siteConfig.links.buyTeam).toMatch(/^https:\/\/buy\.polar\.sh\/polar_cl_/)
   })
 
-  it('shows the early-bird and regular prices from the README', () => {
-    const prices = pricingPlans.map(({ id, price, compareAtPrice }) => ({
-      id,
-      price,
-      compareAtPrice,
-    }))
-    expect(prices).toEqual([
-      { id: 'free', price: '$0', compareAtPrice: undefined },
-      { id: 'solo', price: '$99', compareAtPrice: '$149' },
-      { id: 'team', price: '$199', compareAtPrice: '$249' },
-    ])
+  it('shows the same prices as the README', () => {
+    const prices = Object.fromEntries(pricingPlans.map((plan) => [plan.id, plan.price]))
+    expect(prices).toEqual({ free: '$0', solo: '$29', team: '$59' })
   })
 })

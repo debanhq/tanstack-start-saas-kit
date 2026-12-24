@@ -103,7 +103,6 @@ const en = {
         'The free kit is a complete single-tenant app. Pro adds the multi-tenant plumbing B2B customers expect, on top of this exact codebase. Pay once, keep the license forever, and get updates for as long as the kit is maintained. Read access to the private Pro repository is granted right after checkout.',
       checkoutNote:
         'Checkout is handled by Polar. The seller shown at checkout is “Deban”, the Polar account of Mvoties.',
-      earlyBird: 'Early-bird price: $50 off for the first 50 orders',
       plans: {
         free: {
           name: 'Free',

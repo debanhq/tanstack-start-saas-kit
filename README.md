@@ -208,7 +208,7 @@ exact codebase, and adds the multi-tenant features B2B customers expect. It is a
 
 |            | Pro Solo                                                                                         | Pro Team                                                                                         |
 | ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Price      | $149, **early-bird $99** for the first 50 orders                                                 | $249, **early-bird $199** for the first 50 orders                                                |
+| Price      | $29                                                                                              | $59                                                                                              |
 | Developers | 1                                                                                                | Up to 10                                                                                         |
 | Buy        | 👉 **[Buy Pro Solo](https://buy.polar.sh/polar_cl_2myVK5VqXlcU0dOKqLR29kfyag0bSgOQj7yaC1b3ElD)** | 👉 **[Buy Pro Team](https://buy.polar.sh/polar_cl_WA85qEruO4VQeyunRpxd8saGfWPS2k6pk89lo3U1469)** |
 

@@ -19,29 +19,12 @@ export const siteConfig = {
 export type PricingPlan = {
   id: 'free' | 'solo' | 'team'
   price: string
-  /** Regular price, shown struck through while the early-bird price applies. */
-  compareAtPrice?: string
-  /** Show the early-bird note under the price. */
-  earlyBird?: boolean
   href: string
   highlighted?: boolean
 }
 
 export const pricingPlans: PricingPlan[] = [
   { id: 'free', price: '$0', href: siteConfig.links.github },
-  {
-    id: 'solo',
-    price: '$99',
-    compareAtPrice: '$149',
-    earlyBird: true,
-    href: siteConfig.links.buySolo,
-    highlighted: true,
-  },
-  {
-    id: 'team',
-    price: '$199',
-    compareAtPrice: '$249',
-    earlyBird: true,
-    href: siteConfig.links.buyTeam,
-  },
+  { id: 'solo', price: '$29', href: siteConfig.links.buySolo, highlighted: true },
+  { id: 'team', price: '$59', href: siteConfig.links.buyTeam },
 ]
