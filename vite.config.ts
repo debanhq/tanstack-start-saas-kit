@@ -20,7 +20,18 @@ export default defineConfig({
     // Nitro produces a portable Node server in `.output/` and can target
     // Vercel, Netlify, Railway and more via the NITRO_PRESET env variable.
     // The plugin stops the server at start-up on a missing or development configuration.
-    nitro({ plugins: ['./src/server/startup-check.ts'] }),
+    nitro({
+      plugins: ['./src/server/startup-check.ts'],
+      // No other site may show these pages in a frame (clickjacking). See docs/deployment.md.
+      routeRules: {
+        '/**': {
+          headers: {
+            'Content-Security-Policy': "frame-ancestors 'none'",
+            'X-Frame-Options': 'DENY',
+          },
+        },
+      },
+    }),
     // React's Vite plugin must come after TanStack Start's plugin.
     viteReact(),
   ],
