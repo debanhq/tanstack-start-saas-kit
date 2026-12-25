@@ -8,9 +8,9 @@
  */
 const en = {
   meta: {
-    tagline: 'The TanStack Start starter for B2B SaaS',
+    tagline: 'The TanStack Start starter for single-tenant SaaS',
     description:
-      'Production-ready TanStack Start starter with Better Auth, Drizzle ORM and shadcn/ui. Ship your B2B SaaS without rebuilding auth, settings and deployment from scratch.',
+      'Production-ready TanStack Start starter with Better Auth, Drizzle ORM and shadcn/ui. Ship your single-tenant SaaS without rebuilding auth, settings and deployment from scratch.',
     signIn: 'Sign in',
     signUp: 'Create an account',
     dashboard: 'Dashboard',
@@ -49,7 +49,7 @@ const en = {
     },
     hero: {
       badge: 'Open source · MIT licensed',
-      title: 'Ship your B2B SaaS on TanStack Start',
+      title: 'Ship your single-tenant SaaS on TanStack Start',
       subtitle:
         'Authentication, a dashboard, account settings, a typed database layer, tests and CI — wired together with the officially recommended integrations, so you can start on the part only you can build.',
       tryDemo: 'Try the demo',
