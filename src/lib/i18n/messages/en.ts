@@ -188,7 +188,7 @@ const en = {
       avatarHint: 'Your avatar comes from your OAuth provider when available.',
       name: 'Name',
       email: 'Email',
-      emailHint: 'Email changes are not supported in the free edition.',
+      emailHint: 'Email changes are not supported.',
       save: 'Save changes',
       saving: 'Saving…',
       saved: 'Profile updated.',

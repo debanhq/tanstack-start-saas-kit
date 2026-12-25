@@ -178,7 +178,7 @@ const zh: Messages = {
       avatarHint: '如果 OAuth 登录方式提供头像，会自动使用。',
       name: '姓名',
       email: '邮箱',
-      emailHint: '免费版不支持修改邮箱。',
+      emailHint: '不支持修改邮箱。',
       save: '保存修改',
       saving: '正在保存…',
       saved: '个人资料已更新。',
