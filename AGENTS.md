@@ -67,7 +67,7 @@ drizzle/                SQL migrations (committed)
 
 | To change                            | Edit                                                       |
 | ------------------------------------ | ---------------------------------------------------------- |
-| Product name, links, plans           | `src/lib/site.ts`                                          |
+| Product name and links               | `src/lib/site.ts`                                          |
 | UI text                              | `src/lib/i18n/messages/en.ts` and `zh.ts`                  |
 | Pages                                | `src/routes/` (signed-in pages go under `_app/`)           |
 | Your own data                        | a new file in `src/db/`, server functions in `src/server/` |
@@ -115,7 +115,6 @@ Do not hand-edit:
   and `zh.ts` (typed against `en`), then use `useTranslations('<namespace>')`; in route `head()`
   use `getTranslator(match.context.locale)`. Validation schemas return keys of the `validation`
   namespace (`useValidationMessage()`), Better Auth errors go through `useApiErrorMessage()`.
-  Keep namespace names distinct from the Pro edition's (see `tests/unit/locale.test.ts`).
 - **Style:** Biome formats the code (2 spaces, single quotes, no semicolons, 100 cols). No
   `any`, no non-null assertions.
 - **Tests:** pure logic gets a Vitest unit test; auth or DB behavior gets an integration test

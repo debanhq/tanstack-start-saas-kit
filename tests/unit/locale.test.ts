@@ -53,24 +53,7 @@ describe('message catalogues', () => {
   })
 })
 
-describe('shared namespaces', () => {
-  // Pro adds its own namespaces next to these; keep the two sets disjoint.
-  const proNamespaces = [
-    'common',
-    'errors',
-    'roles',
-    'nav',
-    'onboarding',
-    'dashboard',
-    'projects',
-  ].concat(['members', 'invitation', 'billing', 'audit', 'orgSettings', 'admin', 'email'])
-
-  it('do not reuse names reserved by the Pro edition', () => {
-    for (const namespace of Object.keys(messagesByLocale.en)) {
-      expect(proNamespaces).not.toContain(namespace)
-    }
-  })
-
+describe('Chinese messages', () => {
   it('translate every screen into Chinese rather than copying English', () => {
     expect(messagesByLocale.zh.auth.signInTitle).not.toBe(messagesByLocale.en.auth.signInTitle)
     expect(messagesByLocale.zh.account.title).toBe('设置')

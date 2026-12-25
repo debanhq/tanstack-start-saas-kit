@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process'
+import { once } from 'node:events'
 import { expect, test } from './fixtures'
 
 /** Start the built server and wait until it exits or starts listening. */
@@ -16,7 +17,10 @@ async function startServer(env: Record<string, string>) {
     server.stderr.on('data', onData)
     server.on('close', resolve)
   })
+  // Read the output only once the process is gone: stderr can arrive after "Listening on".
+  const closed = server.exitCode === null ? once(server, 'close') : undefined
   server.kill()
+  await closed
   return { exitCode, output }
 }
 
@@ -48,4 +52,18 @@ test('a complete production configuration starts', async () => {
   const { exitCode } = await startServer(deployed)
 
   expect(exitCode).toBe('listening')
+})
+
+test('a server that does not name its proxy header says so at start-up', async () => {
+  const { exitCode, output } = await startServer(deployed)
+
+  expect(exitCode).toBe('listening')
+  expect(output).toContain('TRUSTED_IP_HEADER is not set')
+})
+
+test('a server that names its proxy header starts without that warning', async () => {
+  const { exitCode, output } = await startServer({ ...deployed, TRUSTED_IP_HEADER: 'x-real-ip' })
+
+  expect(exitCode).toBe('listening')
+  expect(output).not.toContain('TRUSTED_IP_HEADER')
 })
