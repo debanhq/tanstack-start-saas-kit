@@ -107,8 +107,9 @@ Set this only if every request reaches the app through that proxy, and the proxy
 header. Anyone who can reach the app's port directly can send the header themselves, so close the
 port to the public.
 
-In production the server log warns once if requests seem to arrive through a proxy while
-`TRUSTED_IP_HEADER` is not set. The address stored with each session is the same one.
+In production, a Node server without `TRUSTED_IP_HEADER` logs a warning at start-up (ignore it if
+visitors connect to the server directly), and warns once more if requests seem to arrive through a
+proxy. The address stored with each session is the one the rate limit uses.
 
 **Not tested on a live deployment:** what this page says about Railway, Vercel and Netlify follows
 Nitro's deployment presets and each provider's documentation. We have not deployed the kit to

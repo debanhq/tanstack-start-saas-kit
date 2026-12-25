@@ -1,6 +1,6 @@
 {
   "name": "tanstack-start-saas-kit",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Free, open-source single-tenant SaaS starter built on TanStack Start, Better Auth, Drizzle and shadcn/ui.",
   "license": "MIT",
@@ -30,15 +30,15 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "auth:generate": "npx auth@latest generate --config src/lib/auth/auth.server.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y && biome check --write src/db/auth-schema.ts",
+    "auth:generate": "npx auth@1.7.32 generate --config src/lib/auth/auth.server.ts --output src/db/auth-schema.ts --adapter drizzle --dialect sqlite -y && biome check --write src/db/auth-schema.ts",
     "setup": "tsx scripts/setup.ts"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "^1.7.31",
+    "@better-auth/drizzle-adapter": "^1.7.32",
     "@libsql/client": "^0.18.0",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
-    "better-auth": "^1.7.31",
+    "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "drizzle-orm": "^0.45.4",

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { behindUnknownProxy, CLIENT_ADDRESS_HEADER, withClientAddress } from '@/lib/auth/client-ip'
+import {
+  behindUnknownProxy,
+  CLIENT_ADDRESS_HEADER,
+  missingProxyHeaderWarning,
+  withClientAddress,
+} from '@/lib/auth/client-ip'
 import { parseServerEnv } from '@/lib/env'
 
 const forged = () =>
@@ -32,6 +37,30 @@ describe('behindUnknownProxy', () => {
   it('stays quiet without a proxy, or when the platform already reports the client', () => {
     expect(behindUnknownProxy(new Headers(), '10.0.0.5')).toBe(false)
     expect(behindUnknownProxy(forwarded, '198.51.100.1')).toBe(false)
+  })
+})
+
+describe('missingProxyHeaderWarning', () => {
+  const deployed = { BETTER_AUTH_URL: 'https://app.acme-crm.com' }
+
+  it('says what an unnamed proxy header means on a Node server', () => {
+    expect(missingProxyHeaderWarning(deployed, 'node-server')).toMatch(
+      /TRUSTED_IP_HEADER is not set.*share one sign-in limit/,
+    )
+  })
+
+  it.each([
+    ['the header is named', { ...deployed, TRUSTED_IP_HEADER: 'x-real-ip' }, 'node-server'],
+    ['rate limiting is off', { ...deployed, AUTH_RATE_LIMIT: 'false' as const }, 'node-server'],
+    [
+      'a production build runs on this machine',
+      { BETTER_AUTH_URL: 'http://localhost:3000', ALLOW_LOCALHOST_PRODUCTION: 'true' as const },
+      'node-server',
+    ],
+    ['Vercel reports the client address', deployed, 'vercel'],
+    ['Netlify reports the client address', deployed, 'netlify'],
+  ])('stays quiet when %s', (_, env, preset) => {
+    expect(missingProxyHeaderWarning(env, preset)).toBeUndefined()
   })
 })
 

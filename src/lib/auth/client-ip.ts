@@ -12,6 +12,7 @@
  * "Behind a proxy" in docs/deployment.md.
  */
 import type { ServerEnv } from '@/lib/env'
+import { isLocalProduction } from '../production-defaults'
 
 /** Internal header: always overwritten by `withClientAddress()`, never taken from a visitor. */
 export const CLIENT_ADDRESS_HEADER = 'x-kit-client-address'
@@ -54,4 +55,21 @@ export function behindUnknownProxy(headers: Headers, address: string | undefined
   const forwarded = headers.get('x-forwarded-for')
   if (!address || !forwarded) return false
   return !forwarded.split(',').some((entry) => entry.trim() === address)
+}
+
+/**
+ * The line a server logs at start-up when it has not been told its proxy's header, or undefined
+ * when there is nothing to say. `preset` is Nitro's build target: Vercel and Netlify report the
+ * visitor's address themselves.
+ */
+export function missingProxyHeaderWarning(
+  env: Pick<
+    ServerEnv,
+    'TRUSTED_IP_HEADER' | 'AUTH_RATE_LIMIT' | 'ALLOW_LOCALHOST_PRODUCTION' | 'BETTER_AUTH_URL'
+  >,
+  preset: string | undefined,
+): string | undefined {
+  if (env.TRUSTED_IP_HEADER || env.AUTH_RATE_LIMIT === 'false' || isLocalProduction(env)) return
+  if (/^(vercel|netlify)/.test(preset ?? '')) return
+  return '[auth] TRUSTED_IP_HEADER is not set. Behind a reverse proxy (Railway, nginx, Caddy, Cloudflare) all visitors share one sign-in limit of 3 attempts every 10 seconds. If visitors connect to this server directly, ignore this. See docs/deployment.md#behind-a-proxy.'
 }

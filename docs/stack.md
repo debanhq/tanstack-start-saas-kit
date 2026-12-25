@@ -1,7 +1,8 @@
 # Stack, versions and sources
 
-Checked on 2026-12-22 against npm and the official docs. All packages are on their latest
-stable release at that date.
+Checked on 2026-12-22 against npm and the official docs. All packages are on their latest release
+at that date (stable, except Nitro 3, a prerelease; see below). Better Auth was updated to 1.7.32
+on 2026-12-25.
 
 | Package                        | Version       | Role                                              |
 | ------------------------------ | ------------- | ------------------------------------------------- |
@@ -10,8 +11,8 @@ stable release at that date.
 | `vite`                         | 8.4.5         | Build tool (Start requires Vite 8)                |
 | `nitro`                        | 3.0.261211-rc | Server output / hosting adapter (`nitro/vite`)    |
 | `react` / `react-dom`          | 19.3.1        | UI                                                |
-| `better-auth`                  | 1.7.31        | Authentication                                    |
-| `@better-auth/drizzle-adapter` | 1.7.31        | Better Auth ↔ Drizzle                             |
+| `better-auth`                  | 1.7.32        | Authentication                                    |
+| `@better-auth/drizzle-adapter` | 1.7.32        | Better Auth ↔ Drizzle                             |
 | `drizzle-orm`                  | 0.45.4        | ORM / query builder                               |
 | `drizzle-kit`                  | 0.31.11       | Migrations generator, studio                      |
 | `@libsql/client`               | 0.18.0        | SQLite / Turso driver                             |
@@ -43,7 +44,7 @@ Nitro 3 prerelease, so this kit does too.
   handler mounted at `src/routes/api/auth/$.ts`, `tanstackStartCookies()` as the last plugin,
   `beforeLoad` + server functions for route protection.
   [Drizzle adapter](https://www.better-auth.com/docs/adapters/drizzle) from
-  `@better-auth/drizzle-adapter`, schema generated with `npx auth@latest generate`.
+  `@better-auth/drizzle-adapter`, schema generated with `npm run auth:generate` (the `auth` CLI, pinned to the `better-auth` version).
 - **Server-side authorization.** [Authentication Server Primitives](https://tanstack.com/start/latest/docs/framework/react/guide/authentication-server-primitives):
   `authMiddleware` (`createMiddleware({ type: 'function' })`) on every private server function.
   Route guards handle UX only.

@@ -69,7 +69,7 @@ export const serverEnvSchema = z
         code: 'custom',
         path: ['BETTER_AUTH_SECRET'],
         message:
-          'BETTER_AUTH_SECRET must be set to at least 32 characters in production. Generate one with `npx auth@latest secret`.',
+          'BETTER_AUTH_SECRET must be set to at least 32 characters in production. Generate one with `openssl rand -base64 32`.',
       })
     }
     if (!env.BETTER_AUTH_URL) {
