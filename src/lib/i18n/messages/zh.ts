@@ -3,9 +3,9 @@ import type { Messages } from './en'
 /** Simplified Chinese. Typed as `Messages`, so every English key must exist here. */
 const zh: Messages = {
   meta: {
-    tagline: '面向 B2B SaaS 的 TanStack Start 入门套件',
+    tagline: '面向单租户 SaaS 的 TanStack Start 入门套件',
     description:
-      '可直接用于生产的 TanStack Start 入门套件，集成 Better Auth、Drizzle ORM 和 shadcn/ui。无需从头搭建认证、设置和部署，就能上线你的 B2B SaaS。',
+      '可直接用于生产的 TanStack Start 入门套件，集成 Better Auth、Drizzle ORM 和 shadcn/ui。无需从头搭建认证、设置和部署，就能上线你的单租户 SaaS。',
     signIn: '登录',
     signUp: '创建账号',
     dashboard: '控制台',
@@ -44,7 +44,7 @@ const zh: Messages = {
     },
     hero: {
       badge: '开源 · MIT 许可',
-      title: '用 TanStack Start 上线你的 B2B SaaS',
+      title: '用 TanStack Start 上线你的单租户 SaaS',
       subtitle:
         '认证、控制台、账号设置、类型安全的数据库层、测试和 CI，全部按官方推荐的集成方式接好，你可以直接开始做只有你能做的那部分。',
       tryDemo: '试用演示',

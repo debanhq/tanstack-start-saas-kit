@@ -4,7 +4,7 @@ Guidance for AI coding agents (Codex, Cursor, Claude Code, Copilot…) working i
 
 ## Project
 
-A single-tenant B2B SaaS starter: TanStack Start (React 19, Vite 8, Nitro) + Better Auth +
+A single-tenant SaaS starter: TanStack Start (React 19, Vite 8, Nitro) + Better Auth +
 Drizzle ORM on libSQL/SQLite + shadcn/ui (Tailwind v4). See `docs/stack.md` for versions and
 the official docs each integration follows.
 
