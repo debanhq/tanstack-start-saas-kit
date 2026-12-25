@@ -81,9 +81,17 @@ export function validateForm<S extends z.ZodType<Record<string, unknown>>>(
 
 /**
  * Only allow same-origin relative paths as post-login redirects (prevents open redirects).
+ * Checking the first characters is not enough: browsers drop tabs and line breaks, so
+ * `/<tab>/evil.example` leads to another site.
  */
 export function safeRedirectPath(value: unknown, fallback = '/dashboard'): string {
-  if (typeof value !== 'string') return fallback
-  if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return fallback
-  return value
+  if (typeof value !== 'string' || !value.startsWith('/')) return fallback
+  try {
+    // Parse it the way a browser does, then keep only the path.
+    const url = new URL(value, 'http://localhost')
+    const path = url.pathname + url.search + url.hash
+    return url.origin === 'http://localhost' && !path.startsWith('//') ? path : fallback
+  } catch {
+    return fallback
+  }
 }

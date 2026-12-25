@@ -66,7 +66,19 @@ describe('safeRedirectPath', () => {
     ['//evil.example', '/dashboard'],
     ['/\\evil.example', '/dashboard'],
     ['javascript:alert(1)', '/dashboard'],
-  ])('%s -> %s', (input, expected) => {
+    ['/settings?tab=a&q=1%202#top', '/settings?tab=a&q=1%202#top'],
+    ['/search?next=https://evil.example/x', '/search?next=https://evil.example/x'],
+    // Browsers drop tabs and line breaks, which turns these into `//evil.example`.
+    ['/\t/evil.example', '/dashboard'],
+    ['/\n/evil.example', '/dashboard'],
+    ['/\r/evil.example', '/dashboard'],
+    ['/\t\\evil.example', '/dashboard'],
+    // Dot segments collapse to a path that starts with `//`.
+    ['/.//evil.example', '/dashboard'],
+    ['/..//evil.example', '/dashboard'],
+    ['/%2e//evil.example', '/dashboard'],
+    ['http://localhost/settings', '/dashboard'],
+  ])('%j -> %s', (input, expected) => {
     expect(safeRedirectPath(input)).toBe(expected)
   })
 })
