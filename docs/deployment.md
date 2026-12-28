@@ -75,6 +75,19 @@ turso db tokens invalidate <database>   # revokes every token of the database's 
 turso db tokens create <database>       # set as DATABASE_AUTH_TOKEN, then redeploy
 ```
 
+## Server logs
+
+A failed database query raises an error that quotes the values it ran with, and a driver error can
+quote the database URL. The server removes both from what it writes with `console`, including what
+libraries write: query values show as `params: [redacted]`, and an error prints as its name,
+message, code and stack. Other properties of an error are dropped. Logging that bypasses `console`
+(a logger writing to `process.stdout`, an error-tracking SDK) is not covered: pass its errors
+through `redact()` from `src/lib/server-log.ts`, or configure its own scrubbing.
+
+Versions up to 0.3.2 did not do this. Limit who can read the logs they wrote, or delete them. If
+people who should not have account access could read them, rotate any database credential that was
+part of `DATABASE_URL`, and sign everyone out by deleting the rows of the `session` table.
+
 ## Behind a proxy
 
 The sign-in rate limit counts attempts per client address. A request header is only as
@@ -106,6 +119,14 @@ reverse_proxy localhost:3000 {
 Set this only if every request reaches the app through that proxy, and the proxy overwrites the
 header. Anyone who can reach the app's port directly can send the header themselves, so close the
 port to the public.
+
+**The app does not choose the header for you**, not even on a platform it could recognize, such as
+Railway. Neither a request nor a platform's environment variables prove that all traffic came
+through the proxy, and where some can get around it, a header trusted on a guess would let a
+visitor choose the address the limit counts. The price of leaving it unset behind a proxy is that
+everyone shares the limit: one person's wrong attempts make sign-in answer "Too many requests" for
+the others, and someone who keeps trying can keep them out. Set the variable before you open the
+app to users.
 
 In production, a Node server without `TRUSTED_IP_HEADER` logs a warning at start-up (ignore it if
 visitors connect to the server directly), and warns once more if requests seem to arrive through a

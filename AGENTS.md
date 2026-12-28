@@ -97,7 +97,9 @@ Do not hand-edit:
 - **Sensitive account changes** need the password or a recent sign-in (`src/lib/auth/reauth.ts`).
 - **Client IP** comes from `src/lib/auth/client-ip.ts`: never read `x-forwarded-for` yourself,
   a visitor can set it.
-- **Never log a database URL** (it can carry a token): use `scripts/database-log.mjs`.
+- **Logs:** never print a database URL (it can carry a token): use `scripts/database-log.mjs`.
+  The server strips query values and database credentials from `console` output
+  (`src/lib/server-log.ts`), so pass errors to `console` as they are and don't write around it.
 - **Schema changes:** edit/add a file in `src/db/`, re-export it from `src/db/schema.ts`, run
   `npm run db:generate`, and commit the generated migration. Never edit applied migrations.
   Don't hand-edit `src/db/auth-schema.ts`: change the Better Auth config and run
